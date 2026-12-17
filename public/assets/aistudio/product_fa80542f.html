@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RAG — Product</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="store">
+
+  <header class="store-head">
+    <nav class="store-nav" id="storeNav" aria-label="Store"></nav>
+    <a class="store-logo" href="index.html" aria-label="Home"><img id="brandLogo" alt="" width="480" height="428"></a>
+    <div class="store-tools">
+      <label class="sr-only" for="currency">Currency</label>
+      <select id="currency" class="currency"></select>
+      <button class="icon-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <a class="icon-btn" id="accountBtn" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>
+      </a>
+      <button class="icon-btn cart-btn" id="cartBtn" type="button" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+    <form class="search-bar" id="searchBar" hidden>
+      <label class="sr-only" for="searchInput">Search products</label>
+      <input id="searchInput" list="searchList" placeholder="Search" autocomplete="off">
+      <datalist id="searchList"></datalist>
+    </form>
+  </header>
+
+  <main class="store">
+    <section class="store-media" aria-label="Product images">
+      <div class="gallery" id="gallery"></div>
+      <div class="gallery-dots" id="galleryDots" role="group" aria-label="Choose image"></div>
+    </section>
+
+    <section class="store-buy">
+      <h1 class="buy-title" id="buyTitle"></h1>
+      <p class="buy-price" id="buyPrice"></p>
+
+      <p class="buy-label">Colour: <span id="colourName"></span></p>
+      <div class="opt-row" id="colourOpts" role="group" aria-label="Colour"></div>
+
+      <p class="buy-label">Size</p>
+      <div class="opt-row" id="sizeOpts" role="group" aria-label="Size"></div>
+
+      <p class="buy-label">Quantity</p>
+      <div class="stepper">
+        <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+        <output id="qty" aria-live="polite">1</output>
+        <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+      </div>
+
+      <button class="btn-block" id="addCart" type="button">Add to cart</button>
+      <button class="btn-block" id="buyNow" type="button">Buy it now</button>
+      <p class="buy-note" id="buyNote" role="status"></p>
+
+      <hr class="divider">
+      <p class="buy-desc" id="buyDesc"></p>
+      <ul class="buy-bullets" id="buyBullets"></ul>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <div class="drawer-scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Cart</h2>
+      <button class="tiny-link" id="drawerClose" type="button">Close ✕</button>
+    </div>
+    <ul class="drawer-items" id="drawerItems"></ul>
+    <div class="drawer-foot">
+      <p class="drawer-total"><span>Subtotal</span><strong id="drawerTotal"></strong></p>
+      <button class="btn-block" id="checkout" type="button">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

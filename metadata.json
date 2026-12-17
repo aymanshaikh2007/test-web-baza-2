@@ -1,0 +1,8 @@
+{
+  "name": "Remix BAZA VERO",
+  "description": "BAZA VERO — Modern Indian men\u0027s formalwear. Loose-fit formal shirts and high-rise pleated trousers designed around readiness and quiet authority. MAN MODE ON.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

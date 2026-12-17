@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RAG</title>
+  <meta name="description" content="RAG — the wardrobe.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="showcase">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="tiny-link" data-panel="about" type="button">About</button>
+    <a class="brand-logo" href="index.html" aria-label="Home"><img id="brandLogo" alt="" width="480" height="428"></a>
+    <button class="tiny-link" data-panel="contact" type="button">Contact</button>
+  </header>
+
+  <!-- The wall + rail -->
+  <main class="stage" id="stage">
+    <p class="headline" id="headline"></p>
+    <div class="rail" aria-hidden="true"></div>
+    <div class="rack" id="rack" role="list" aria-label="Collection"></div>
+
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <a class="pill" id="homeAvail" target="_blank" rel="noopener">See availability</a>
+  </main>
+
+  <!-- Product view -->
+  <section class="pv" id="pv" aria-hidden="true" aria-label="Product view">
+    <button class="tiny-link pv-close" id="pvClose" type="button">Close ✕</button>
+    <button class="arrow arrow-prev" id="pvPrev" type="button" aria-label="Previous product">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="arrow arrow-next" id="pvNext" type="button" aria-label="Next product">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="pv-inner">
+      <div class="pv-figwrap" id="pvFigwrap">
+        <div class="pv-move" id="pvMove">
+          <div class="pv-swap" id="pvSwap">
+            <div class="pv-hang" id="pvHang">
+              <div class="pv-shadow" id="pvShadow"></div>
+              <div class="pv-flip" id="pvFlip"><div class="pv-layers" id="pvLayers"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pv-tags" id="pvTags" role="group" aria-label="Colour"></div>
+      </div>
+
+      <div class="pv-info" id="pvInfo">
+        <h1 class="pv-title" id="pvTitle"></h1>
+        <div class="seg" role="group" aria-label="Side">
+          <button type="button" class="seg-btn" id="sideFront" aria-pressed="true">Front</button>
+          <button type="button" class="seg-btn" id="sideBack" aria-pressed="false">Back</button>
+        </div>
+        <a class="u-link" id="pvAvail" target="_blank" rel="noopener">See availability ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Contact overlay -->
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+    <div class="panel-card">
+      <button class="tiny-link panel-close" id="panelClose" type="button">Close ✕</button>
+      <h2 class="panel-title" id="panelTitle"></h2>
+      <div class="panel-body" id="panelBody"></div>
+    </div>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bone: #EAE6DD;
+  --color-bone-light: #F4F2EE;
+  --color-bone-dim: #D7D4CB;
+  --color-stone: #C5C1BA;
+  --color-forest: #173D32;
+  --color-forest-night: #0A1B16;
+  --color-forest-deep: #0F2820;
+  --color-forest-mid: #567065;
+  --color-sage: #809288;
+  --color-clay: #A5634B;
+  --color-clay-deep: #7C4A38;
+  --color-clay-soft: #CEB2A3;
+  --color-clay-mist: #DECEC3;
+  --color-dark-grey: #252729;
+  --color-bv-white: #FEFEFE;
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-wordmark: "Cormorant Garamond", Georgia, serif;
+  --font-estd: "Cinzel", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #EAE6DD;
+    color: #173D32;
+    font-family: "DM Sans", system-ui, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Bebas Neue", sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-wordmark {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .font-estd {
+    font-family: "Cinzel", Georgia, serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
