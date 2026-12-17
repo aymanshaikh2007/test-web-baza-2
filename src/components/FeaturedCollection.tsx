@@ -11,16 +11,16 @@ export function FeaturedCollection({ onNavigate }: FeaturedCollectionProps) {
   return (
     <section
       id="collection"
-      className="w-full bg-[#F4F2EE] text-[#173D32] py-20 md:py-28 border-b border-[#D7D4CB]"
+      className="w-full bg-[#EAE6DD] text-[#173D32] py-20 md:py-28 border-b border-[#D7D4CB]"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
           <div>
             <p className="text-xs tracking-[0.26em] uppercase text-[#A5634B] mb-3">
-              02 · SHIRT COLOURWAYS
+              03 · SHIRT COLOURWAYS
             </p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-[0.05em] leading-[0.96] text-[#173D32]">
-              THE COLLECTION
+              FEATURED PRODUCTS
             </h2>
           </div>
 

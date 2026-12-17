@@ -38,7 +38,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
           {/* Right: Pair Architecture & Controls */}
           <div className="lg:col-span-5">
             <p className="text-xs tracking-[0.26em] uppercase text-[#CEB2A3] mb-4">
-              03 · COORDINATED ARCHITECTURE
+              04 · COORDINATED ARCHITECTURE
             </p>
             <h2 className="font-display text-5xl sm:text-6xl tracking-[0.05em] leading-[0.94] text-[#EAE6DD]">
               THE SHIRT.

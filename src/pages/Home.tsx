@@ -1,6 +1,8 @@
 import React from 'react';
-import { HeroWardrobeSplit } from '../components/HeroWardrobeSplit';
+import { InteractiveWardrobe } from '../components/InteractiveWardrobe';
+import { Hero } from '../components/Hero';
 import { BrandIntroduction } from '../components/BrandIntroduction';
+import { ShopByCollection } from '../components/ShopByCollection';
 import { FeaturedCollection } from '../components/FeaturedCollection';
 import { PairSection } from '../components/PairSection';
 import {
@@ -19,9 +21,22 @@ interface HomeProps {
 export function Home({ onNavigate }: HomeProps) {
   return (
     <main>
-      <HeroWardrobeSplit onNavigate={onNavigate} />
+      {/* PAGE 1: WARDROBE SHOWROOM */}
+      <InteractiveWardrobe onNavigate={onNavigate} />
+
+      {/* PAGE 2: CINEMATIC HERO */}
+      <Hero onNavigate={onNavigate} />
+
+      {/* PAGE 3: BRAND INTRODUCTION */}
       <BrandIntroduction onNavigate={onNavigate} />
+
+      {/* PAGE 4: SHOP BY COLLECTION */}
+      <ShopByCollection onNavigate={onNavigate} />
+
+      {/* PAGE 5: FEATURED PRODUCTS */}
       <FeaturedCollection onNavigate={onNavigate} />
+
+      {/* REMAINING WEBSITE SECTIONS */}
       <PairSection onNavigate={onNavigate} />
       <EditorialCampaign />
       <SpheresSection />

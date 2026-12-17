@@ -63,7 +63,7 @@ export function EditorialCampaign() {
 
       <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 py-16 md:py-24">
         <p className="text-xs tracking-[0.26em] uppercase text-[#CEB2A3] mb-3">
-          04 · CAMPAIGN
+          05 · CAMPAIGN
         </p>
         <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl tracking-[0.05em] leading-[0.95] text-[#EAE6DD] max-w-2xl">
           MAN WITH DIRECTION.
@@ -83,7 +83,7 @@ export function SpheresSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
           <div>
             <p className="text-xs tracking-[0.26em] uppercase text-[#A5634B] mb-3">
-              05 · VERSATILITY
+              06 · VERSATILITY
             </p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-[0.05em] leading-[0.96]">
               ONE PAIR, DIFFERENT SPHERES
@@ -137,7 +137,7 @@ export function ProductDetailHighlights() {
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         <div className="mb-12">
           <p className="text-xs tracking-[0.26em] uppercase text-[#A5634B] mb-3">
-            06 · GARMENT ARCHITECTURE
+            07 · GARMENT ARCHITECTURE
           </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-[0.05em] leading-[0.96]">
             PRODUCT DETAIL HIGHLIGHTS
@@ -250,7 +250,7 @@ export function BrandStory({ onNavigate }: EditorialSectionProps) {
           <PacificBazaMark color="#EAE6DD" className="w-10 h-12" />
         </div>
         <p className="text-xs tracking-[0.28em] uppercase text-[#CEB2A3] mb-4">
-          07 · BRAND STORY
+          08 · BRAND STORY
         </p>
         <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-[0.06em] leading-[0.98] text-[#EAE6DD]">
           A DIFFERENT WAY TO SHOW UP.
