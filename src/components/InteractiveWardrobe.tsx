@@ -6,6 +6,7 @@ import {
   computeRailPositions,
   resolveActiveProduct,
   selectProductById,
+  shouldTriggerHoverSelect,
   stepPendulum,
   stepSelectedProduct,
   toggleSelectedViewSide,
@@ -32,12 +33,17 @@ const DRAG_STEP_PX = 52;
 const FLICK_STEP_PX = 24;
 const WHEEL_STEP_PX = 44;
 const WHEEL_COOLDOWN_MS = 150;
+const SLIDE_HOVER_GUARD_MS = 540;
+const HOVER_MOVE_THRESHOLD_PX = 12;
 
 export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
   const railAreaRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const didDragRef = useRef(false);
   const lastInputWasKeyboardRef = useRef(false);
+  const lastMousePosRef = useRef<{ x: number; y: number } | null>(null);
+  const slideAnchorPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const suppressHoverUntilRef = useRef(0);
   const wheelAccumRef = useRef(0);
   const lastWheelStepAtRef = useRef(0);
   const swingRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -59,6 +65,8 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
   );
   const viewSide = selection.viewSide;
 
+  const activeProductIdRef = useRef(activeProduct.id);
+  activeProductIdRef.current = activeProduct.id;
   const activeIndexRef = useRef(activeIndex);
   activeIndexRef.current = activeIndex;
 
@@ -191,43 +199,87 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     kickPendulum();
   }, [kickPendulum, prefersReduced]);
 
+  const markSlideTransition = useCallback((anchorX?: number, anchorY?: number) => {
+    suppressHoverUntilRef.current = performance.now() + SLIDE_HOVER_GUARD_MS;
+    if (anchorX !== undefined && anchorY !== undefined) {
+      slideAnchorPointerRef.current = { x: anchorX, y: anchorY };
+    } else if (lastMousePosRef.current) {
+      slideAnchorPointerRef.current = { ...lastMousePosRef.current };
+    } else {
+      slideAnchorPointerRef.current = null;
+    }
+  }, []);
+
   const selectGarmentById = useCallback(
-    (productId: string) => {
-      setSelection((prev) => {
-        const next = selectProductById(ALL_PRODUCTS, prev, productId);
-        if (next === prev) return prev;
-        const prevIdx = resolveActiveProduct(ALL_PRODUCTS, prev.activeProductId).index;
-        const nextIdx = resolveActiveProduct(ALL_PRODUCTS, next.activeProductId).index;
-        const dir = nextIdx >= prevIdx ? 1 : -1;
-        impulseGarment(nextIdx, dir * 16);
-        return next;
-      });
+    (productId: string, pointerPos?: { x: number; y: number }) => {
+      if (productId === activeProductIdRef.current) return;
+      const prevIdx = activeIndexRef.current;
+      const nextIdx = ALL_PRODUCTS.findIndex((p) => p.id === productId);
+      if (nextIdx < 0) return;
+
+      activeProductIdRef.current = productId;
+      activeIndexRef.current = nextIdx;
+      markSlideTransition(pointerPos?.x, pointerPos?.y);
+
+      setSelection((prev) => selectProductById(ALL_PRODUCTS, prev, productId));
+      const dir = nextIdx >= prevIdx ? 1 : -1;
+      impulseGarment(nextIdx, dir * 16);
     },
-    [impulseGarment]
+    [impulseGarment, markSlideTransition]
   );
 
   const handleStep = useCallback(
-    (delta: number) => {
-      setSelection((prev) => {
-        const result = stepSelectedProduct(ALL_PRODUCTS, prev, delta);
-        impulseGarment(result.nextIndex, delta * 18);
-        return result.state;
-      });
+    (delta: number, pointerPos?: { x: number; y: number }) => {
+      const preview = stepSelectedProduct(
+        ALL_PRODUCTS,
+        { activeProductId: activeProductIdRef.current, viewSide: 'front' },
+        delta
+      );
+      if (!preview.nextProduct) return;
+
+      activeProductIdRef.current = preview.nextProduct.id;
+      activeIndexRef.current = preview.nextIndex;
+      markSlideTransition(pointerPos?.x, pointerPos?.y);
+
+      setSelection(preview.state);
+      impulseGarment(preview.nextIndex, delta * 18);
     },
-    [impulseGarment]
+    [impulseGarment, markSlideTransition]
   );
 
   const handleSideToggle = useCallback(
     (side: GarmentViewSide) => {
-      setSelection((prev) => {
-        const next = toggleSelectedViewSide(prev, side);
-        if (next === prev) return prev;
-        const idx = resolveActiveProduct(ALL_PRODUCTS, prev.activeProductId).index;
-        impulseGarment(idx, side === 'back' ? 12 : -12);
-        return next;
-      });
+      if (side === viewSide) return;
+      const idx = activeIndexRef.current;
+      setSelection((prev) => toggleSelectedViewSide(prev, side));
+      impulseGarment(idx, side === 'back' ? 12 : -12);
     },
-    [impulseGarment]
+    [impulseGarment, viewSide]
+  );
+
+  const handleGarmentPointerEnter = useCallback(
+    (e: React.PointerEvent<HTMLButtonElement>, productId: string) => {
+      const pointerPos = { x: e.clientX, y: e.clientY };
+      if (e.pointerType === 'mouse') {
+        lastMousePosRef.current = pointerPos;
+      }
+      if (
+        !shouldTriggerHoverSelect({
+          pointerType: e.pointerType,
+          isDragging: Boolean(dragRef.current?.active),
+          nowMs: performance.now(),
+          suppressUntilMs: suppressHoverUntilRef.current,
+          pointerX: pointerPos.x,
+          pointerY: pointerPos.y,
+          anchor: slideAnchorPointerRef.current,
+          moveThresholdPx: HOVER_MOVE_THRESHOLD_PX,
+        })
+      ) {
+        return;
+      }
+      selectGarmentById(productId, pointerPos);
+    },
+    [selectGarmentById]
   );
 
   const handleGarmentClick = (product: Product) => {
@@ -272,7 +324,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
         const dir = wheelAccumRef.current > 0 ? 1 : -1;
         wheelAccumRef.current = 0;
         lastWheelStepAtRef.current = now;
-        handleStep(dir);
+        handleStep(dir, { x: e.clientX, y: e.clientY });
       }
     };
 
@@ -314,7 +366,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
           const delta = drag.accumDx < 0 ? 1 : -1;
           drag.accumDx += drag.accumDx < 0 ? DRAG_STEP_PX : -DRAG_STEP_PX;
           drag.stepped = true;
-          handleStep(delta);
+          handleStep(delta, { x: e.clientX, y: e.clientY });
         }
       }
     };
@@ -323,13 +375,19 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
       const drag = dragRef.current;
       if (!drag || e.pointerId !== drag.pointerId) return;
 
+      if (e.pointerType === 'mouse') {
+        lastMousePosRef.current = { x: e.clientX, y: e.clientY };
+      }
+
       if (
         e.type === 'pointerup' &&
         drag.lockedAxis === 'x' &&
         !drag.stepped &&
         Math.abs(e.clientX - drag.startX) >= FLICK_STEP_PX
       ) {
-        handleStep(e.clientX - drag.startX < 0 ? 1 : -1);
+        handleStep(e.clientX - drag.startX < 0 ? 1 : -1, { x: e.clientX, y: e.clientY });
+      } else if (drag.lockedAxis === 'x') {
+        markSlideTransition(e.clientX, e.clientY);
       }
 
       dragRef.current = null;
@@ -348,7 +406,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
       window.removeEventListener('pointerup', handleWindowPointerEnd);
       window.removeEventListener('pointercancel', handleWindowPointerEnd);
     };
-  }, [handleStep, impulseGarment]);
+  }, [handleStep, impulseGarment, markSlideTransition]);
 
   const handleRailPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -367,6 +425,9 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
 
   // Gentle pendulum brush when sweeping mouse across idle rail
   const handleRailPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse') {
+      lastMousePosRef.current = { x: e.clientX, y: e.clientY };
+    }
     if (dragRef.current?.active) return;
     if (e.pointerType === 'mouse' && Math.abs(e.movementX) > 0) {
       const rect = e.currentTarget.getBoundingClientRect();
@@ -466,6 +527,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
                     : `Select ${product.name}`
                 }
                 aria-pressed={isSelected}
+                onPointerEnter={(e) => handleGarmentPointerEnter(e, product.id)}
                 onFocus={() => {
                   if (lastInputWasKeyboardRef.current) {
                     selectGarmentById(product.id);
@@ -597,7 +659,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
         <div
           role="group"
           aria-label="Garment view"
-          className="inline-flex items-center border border-[#173D32]/35 bg-[#F4F2EE]/85 p-0.5"
+          className="inline-flex items-center rounded-[18px] overflow-hidden border border-[#173D32]/35 bg-[#F4F2EE]/85 p-0.5"
         >
           <button
             type="button"
@@ -606,7 +668,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
               e.stopPropagation();
               handleSideToggle('front');
             }}
-            className={`px-4 py-1.5 text-[11px] tracking-[0.22em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-4 py-1.5 rounded-l-[16px] text-[11px] tracking-[0.22em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               viewSide === 'front'
                 ? 'bg-[#173D32] text-[#EAE6DD]'
                 : 'text-[#173D32] hover:bg-[#D7D4CB]/60'
@@ -621,7 +683,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
               e.stopPropagation();
               handleSideToggle('back');
             }}
-            className={`px-4 py-1.5 text-[11px] tracking-[0.22em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-4 py-1.5 rounded-r-[16px] text-[11px] tracking-[0.22em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               viewSide === 'back'
                 ? 'bg-[#173D32] text-[#EAE6DD]'
                 : 'text-[#173D32] hover:bg-[#D7D4CB]/60'

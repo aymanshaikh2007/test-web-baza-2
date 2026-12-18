@@ -99,7 +99,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                       onClick={() => setSelectedShirtIndex(idx)}
                       aria-label={`Select ${shirt.name}`}
                       aria-pressed={active}
-                      className={`flex flex-col items-center gap-1.5 p-2 border transition-colors cursor-pointer ${
+                      className={`flex flex-col items-center gap-1.5 p-2 rounded-[18px] border transition-colors cursor-pointer ${
                         active
                           ? 'border-[#EAE6DD] bg-[#0F2820]'
                           : 'border-[#567065]/40 hover:border-[#EAE6DD]/60'
@@ -134,7 +134,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                       onClick={() => setSelectedTrouserIndex(idx)}
                       aria-label={`Select ${trouser.name}`}
                       aria-pressed={active}
-                      className={`flex items-center gap-2 p-2.5 border transition-colors cursor-pointer ${
+                      className={`flex items-center gap-2 p-2.5 rounded-[18px] border transition-colors cursor-pointer ${
                         active
                           ? 'border-[#EAE6DD] bg-[#0F2820]'
                           : 'border-[#567065]/40 hover:border-[#EAE6DD]/60'
@@ -165,7 +165,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                       key={s.label}
                       type="button"
                       onClick={() => setShirtSize(s.label)}
-                      className={`min-w-[42px] h-10 px-3 text-xs tracking-[0.14em] border transition-colors cursor-pointer ${
+                      className={`min-w-[42px] h-10 px-3 rounded-[18px] text-xs tracking-[0.14em] border transition-colors cursor-pointer ${
                         shirtSize === s.label
                           ? 'bg-[#EAE6DD] text-[#173D32] border-[#EAE6DD] font-medium'
                           : 'border-[#567065]/60 text-[#EAE6DD] hover:border-[#EAE6DD]'
@@ -187,7 +187,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                       key={s.label}
                       type="button"
                       onClick={() => setTrouserSize(s.label)}
-                      className={`min-w-[42px] h-10 px-3 text-xs tracking-[0.14em] border transition-colors tabular-nums cursor-pointer ${
+                      className={`min-w-[42px] h-10 px-3 rounded-[18px] text-xs tracking-[0.14em] border transition-colors tabular-nums cursor-pointer ${
                         trouserSize === s.label
                           ? 'bg-[#EAE6DD] text-[#173D32] border-[#EAE6DD] font-medium'
                           : 'border-[#567065]/60 text-[#EAE6DD] hover:border-[#EAE6DD]'
@@ -215,14 +215,14 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                 <button
                   type="button"
                   onClick={() => addPair(selectedShirt, shirtSize, selectedTrouser, trouserSize, 1)}
-                  className="flex-1 px-6 py-4 bg-[#EAE6DD] text-[#173D32] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#FEFEFE] transition-colors whitespace-nowrap cursor-pointer"
+                  className="flex-1 px-6 py-4 rounded-[18px] bg-[#EAE6DD] text-[#173D32] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#FEFEFE] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   SHOP THE PAIR
                 </button>
                 <button
                   type="button"
                   onClick={() => addItem(selectedShirt, shirtSize, 1)}
-                  className="px-5 py-4 border border-[#EAE6DD]/60 text-[#EAE6DD] text-xs tracking-[0.2em] uppercase hover:bg-[#0F2820] transition-colors whitespace-nowrap cursor-pointer"
+                  className="px-5 py-4 rounded-[18px] border border-[#EAE6DD]/60 text-[#EAE6DD] text-xs tracking-[0.2em] uppercase hover:bg-[#0F2820] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Shirt Only
                 </button>

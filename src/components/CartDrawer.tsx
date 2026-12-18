@@ -70,7 +70,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-md bg-[#EAE6DD] text-[#173D32] h-full flex flex-col border-l border-[#D7D4CB]"
+            className="relative z-10 w-full max-w-md rounded-l-[18px] overflow-hidden bg-[#EAE6DD] text-[#173D32] h-full flex flex-col border-l border-[#D7D4CB]"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-[#D7D4CB]">
@@ -113,14 +113,14 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                         handleClose();
                         onNavigate({ page: 'account' });
                       }}
-                      className="w-full py-3.5 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.2em] uppercase font-medium"
+                      className="w-full py-3.5 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.2em] uppercase font-medium"
                     >
                       View in Account
                     </button>
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="w-full py-3.5 border border-[#173D32] text-[#173D32] text-xs tracking-[0.2em] uppercase"
+                      className="w-full py-3.5 rounded-[18px] border border-[#173D32] text-[#173D32] text-xs tracking-[0.2em] uppercase"
                     >
                       Continue Browsing
                     </button>
@@ -140,7 +140,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                       handleClose();
                       onNavigate({ page: 'collections', filter: 'all' });
                     }}
-                    className="px-7 py-3.5 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
+                    className="px-7 py-3.5 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
                   >
                     Explore Collection
                   </button>
@@ -154,7 +154,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                         const thumb = prod?.realProductImages[0];
                         return (
                           <div
-                            className="relative w-16 h-20 shrink-0 border border-[#D7D4CB] flex items-end p-1 bg-[#F4F2EE] overflow-hidden"
+                            className="relative w-16 h-20 shrink-0 rounded-[18px] border border-[#D7D4CB] flex items-end p-1 bg-[#F4F2EE] overflow-hidden"
                             style={!thumb ? { backgroundColor: item.colourHex } : undefined}
                           >
                             {thumb && (
@@ -198,7 +198,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                         </div>
 
                         <div className="mt-4 flex items-center justify-between gap-4">
-                          <div className="inline-flex items-center border border-[#C5C1BA] bg-[#F4F2EE]">
+                          <div className="inline-flex items-center rounded-[18px] overflow-hidden border border-[#C5C1BA] bg-[#F4F2EE]">
                             <button
                               type="button"
                               onClick={() => decrementItem(item.key)}
@@ -248,7 +248,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full h-11 px-3.5 bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                      className="w-full h-11 px-3.5 rounded-[18px] bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                     />
                   </div>
 
@@ -262,7 +262,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full h-11 px-3.5 bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                        className="w-full h-11 px-3.5 rounded-[18px] bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                       />
                     </div>
                     <div>
@@ -274,7 +274,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full h-11 px-3.5 bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                        className="w-full h-11 px-3.5 rounded-[18px] bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                       />
                     </div>
                   </div>
@@ -288,7 +288,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                       type="text"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="w-full h-11 px-3.5 bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                      className="w-full h-11 px-3.5 rounded-[18px] bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                     />
                   </div>
 
@@ -302,7 +302,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                         type="text"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="w-full h-11 px-3.5 bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                        className="w-full h-11 px-3.5 rounded-[18px] bg-[#F4F2EE] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                       />
                     </div>
                     <div>
@@ -314,7 +314,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                         type="text"
                         value={pincode}
                         onChange={(e) => setPincode(e.target.value)}
-                        className="w-full h-11 px-3.5 bg-[#F4F2EE] border border-[#C5C1BA] text-sm tabular-nums focus:outline-none focus:border-[#173D32]"
+                        className="w-full h-11 px-3.5 rounded-[18px] bg-[#F4F2EE] border border-[#C5C1BA] text-sm tabular-nums focus:outline-none focus:border-[#173D32]"
                       />
                     </div>
                   </div>
@@ -344,7 +344,7 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                   <button
                     type="button"
                     onClick={() => setStep('checkout')}
-                    className="w-full py-4 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
+                    className="w-full py-4 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
                   >
                     Proceed to Checkout
                   </button>
@@ -353,14 +353,14 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                     <button
                       type="button"
                       onClick={() => setStep('bag')}
-                      className="px-5 py-4 border border-[#173D32] text-[#173D32] text-xs tracking-[0.18em] uppercase"
+                      className="px-5 py-4 rounded-[18px] border border-[#173D32] text-[#173D32] text-xs tracking-[0.18em] uppercase"
                     >
                       Back
                     </button>
                     <button
                       type="submit"
                       form="bv-checkout-form"
-                      className="flex-1 py-4 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
+                      className="flex-1 py-4 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
                     >
                       Confirm Request
                     </button>

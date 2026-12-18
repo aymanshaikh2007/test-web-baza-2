@@ -28,7 +28,7 @@ export function MegaMenu({ activeMenu, onNavigate, onClose }: MegaMenuProps) {
 
   return (
     <div
-      className="hidden md:block absolute left-0 right-0 top-full bg-[#EAE6DD] text-[#173D32] border-b border-[#D7D4CB] shadow-lg z-40"
+      className="hidden md:block absolute left-0 right-0 top-full rounded-b-[18px] overflow-hidden bg-[#EAE6DD] text-[#173D32] border-b border-[#D7D4CB] shadow-lg z-40"
       onMouseLeave={onClose}
     >
       <div className="max-w-[1360px] mx-auto px-8 py-10 grid grid-cols-12 gap-8">
@@ -96,7 +96,7 @@ export function MegaMenu({ activeMenu, onNavigate, onClose }: MegaMenuProps) {
                   key={trouser.id}
                   type="button"
                   onClick={() => go({ page: 'product', slug: trouser.slug })}
-                  className="flex items-start gap-4 text-left group w-full p-3 bg-[#F4F2EE] border border-[#D7D4CB] hover:border-[#173D32] transition-colors"
+                  className="flex items-start gap-4 text-left group w-full p-3 rounded-[18px] bg-[#F4F2EE] border border-[#D7D4CB] hover:border-[#173D32] transition-colors"
                 >
                   <span
                     className="w-8 h-8 shrink-0 border border-[#173D32]/20"
@@ -119,7 +119,7 @@ export function MegaMenu({ activeMenu, onNavigate, onClose }: MegaMenuProps) {
                   key={shirt.id}
                   type="button"
                   onClick={() => go({ page: 'product', slug: shirt.slug })}
-                  className="flex items-center gap-3 p-2.5 text-left border border-transparent hover:border-[#D7D4CB] hover:bg-[#F4F2EE] transition-colors"
+                  className="flex items-center gap-3 p-2.5 rounded-[18px] text-left border border-transparent hover:border-[#D7D4CB] hover:bg-[#F4F2EE] transition-colors"
                 >
                   <span
                     className="w-5 h-5 shrink-0 border border-[#173D32]/20"
@@ -141,7 +141,7 @@ export function MegaMenu({ activeMenu, onNavigate, onClose }: MegaMenuProps) {
         </div>
 
         <div className="col-span-4">
-          <div className="relative aspect-[4/3] overflow-hidden bg-[#173D32]">
+          <div className="relative aspect-[4/3] rounded-[18px] overflow-hidden bg-[#173D32]">
             <img
               src={
                 activeMenu === 'shirts'

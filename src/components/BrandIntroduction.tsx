@@ -83,7 +83,7 @@ export function BrandIntroduction({ onNavigate }: BrandIntroductionProps) {
         <div className="lg:col-span-6 flex items-stretch">
           <div
             ref={imageWrapRef}
-            className="w-full aspect-[3/4] lg:aspect-auto lg:min-h-[560px] overflow-hidden bg-[#D7D4CB]"
+            className="w-full aspect-[3/4] lg:aspect-auto lg:min-h-[560px] rounded-[18px] overflow-hidden bg-[#D7D4CB]"
           >
             <img
               src={CAMPAIGN_ASSETS.brandIntro}

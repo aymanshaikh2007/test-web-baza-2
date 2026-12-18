@@ -68,7 +68,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
               key={item.label}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`py-2.5 px-3 text-[11px] tracking-[0.14em] uppercase border transition-colors cursor-pointer ${
+              className={`py-2.5 px-3 rounded-[18px] text-[11px] tracking-[0.14em] uppercase border transition-colors cursor-pointer ${
                 active
                   ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
                   : 'bg-[#F4F2EE] text-[#567065] border-[#D7D4CB] hover:border-[#173D32] hover:text-[#173D32]'

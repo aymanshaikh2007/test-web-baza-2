@@ -43,46 +43,35 @@ export function PacificBazaMark({
 export function BazaVeroLogo({
   variant = 'primary',
   size = 'md',
-  showEstd = true,
   className = '',
 }: BazaVeroLogoProps) {
   const color = variant === 'reverse' ? '#EAE6DD' : '#173D32';
-  const estdColor = variant === 'reverse' ? '#C5C1BA' : '#567065';
 
   if (variant === 'mark') {
     const markSize = size === 'lg' ? 'w-11 h-12' : size === 'sm' ? 'w-5 h-6' : 'w-7 h-8';
     return <PacificBazaMark color={color} className={`${markSize} ${className}`} />;
   }
 
-  const wordmarkClasses =
+  // Exact aspect ratio (1560 x 617) framed around the opaque artwork inside the 2048x2048 PNG
+  const sizeClasses =
     size === 'lg'
-      ? 'text-2xl md:text-3xl tracking-[0.28em]'
+      ? 'h-16 w-[162px]'
       : size === 'sm'
-      ? 'text-base tracking-[0.22em]'
-      : 'text-lg md:text-xl tracking-[0.26em]';
-
-  const markClasses =
-    size === 'lg' ? 'w-7 h-8' : size === 'sm' ? 'w-4 h-5' : 'w-5 h-6';
+      ? 'h-10 w-[101px]'
+      : 'h-[50px] w-[126px]';
 
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0 ${className}`}>
-      <PacificBazaMark color={color} className={markClasses} />
-      <span className="inline-flex flex-col leading-none">
-        <span
-          className={`font-wordmark font-semibold uppercase ${wordmarkClasses}`}
-          style={{ color }}
-        >
-          BAZA VERO
-        </span>
-        {showEstd && (
-          <span
-            className="font-estd text-[9px] tracking-[0.34em] uppercase mt-1"
-            style={{ color: estdColor }}
-          >
-            ESTD 2026
-          </span>
-        )}
-      </span>
+    <span
+      className={`relative inline-block overflow-hidden select-none whitespace-nowrap shrink-0 align-middle ${sizeClasses} ${className}`}
+    >
+      <img
+        src="/assets/aistudio/Light-2-transparent_601f7db1.png"
+        alt="BAZA VERO — ESTD 2026"
+        draggable={false}
+        className={`absolute max-w-none w-[131.28%] h-[331.93%] -left-[15.90%] -top-[113.13%] pointer-events-none ${
+          variant === 'reverse' ? 'brightness-0 invert opacity-90' : ''
+        }`}
+      />
     </span>
   );
 }

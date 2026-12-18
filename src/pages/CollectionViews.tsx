@@ -46,7 +46,7 @@ export function CollectionsPage({ initialFilter = 'all', onNavigate }: Collectio
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`px-4 py-2.5 text-xs tracking-[0.18em] uppercase border transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-4 py-2.5 rounded-[18px] text-xs tracking-[0.18em] uppercase border transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
                       : 'bg-[#F4F2EE] text-[#173D32] border-[#C5C1BA] hover:border-[#173D32]'
@@ -104,7 +104,7 @@ export function ShirtsPage({ onNavigate }: { onNavigate: (route: AppRoute) => vo
           <button
             type="button"
             onClick={() => setSelectedColour('all')}
-            className={`px-4 py-2 text-xs tracking-[0.16em] uppercase border ${
+            className={`px-4 py-2 rounded-[18px] text-xs tracking-[0.16em] uppercase border ${
               selectedColour === 'all'
                 ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
                 : 'bg-[#F4F2EE] text-[#173D32] border-[#C5C1BA]'
@@ -117,7 +117,7 @@ export function ShirtsPage({ onNavigate }: { onNavigate: (route: AppRoute) => vo
               key={shirt.id}
               type="button"
               onClick={() => setSelectedColour(shirt.slug)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs tracking-[0.14em] uppercase border ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[18px] text-xs tracking-[0.14em] uppercase border ${
                 selectedColour === shirt.slug
                   ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
                   : 'bg-[#F4F2EE] text-[#173D32] border-[#C5C1BA]'
@@ -168,7 +168,7 @@ export function TrousersPage({ onNavigate }: { onNavigate: (route: AppRoute) => 
           <button
             type="button"
             onClick={() => onNavigate({ page: 'collections', filter: 'pair' })}
-            className="px-7 py-3.5 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium w-fit whitespace-nowrap shrink-0 hover:bg-[#0F2820]"
+            className="px-7 py-3.5 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium w-fit whitespace-nowrap shrink-0 hover:bg-[#0F2820]"
           >
             Configure The Pair
           </button>

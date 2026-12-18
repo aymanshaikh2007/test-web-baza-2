@@ -105,14 +105,14 @@ export function Hero({ onNavigate }: HeroProps) {
             <button
               type="button"
               onClick={() => onNavigate({ page: 'collections', filter: 'all' })}
-              className="px-7 py-3.5 bg-[#EAE6DD] text-[#173D32] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#FEFEFE] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-7 py-3.5 rounded-[18px] bg-[#EAE6DD] text-[#173D32] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#FEFEFE] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               SHOP NOW
             </button>
             <button
               type="button"
               onClick={() => onNavigate({ page: 'about' })}
-              className="px-7 py-3.5 border border-[#EAE6DD]/65 text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#173D32] hover:border-[#EAE6DD] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-7 py-3.5 rounded-[18px] border border-[#EAE6DD]/65 text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#173D32] hover:border-[#EAE6DD] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               DISCOVER BAZA VERO
             </button>

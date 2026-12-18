@@ -96,7 +96,7 @@ export function SpheresSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {SPHERE_SCENES.map((scene) => (
-            <article key={scene.index} className="flex flex-col bg-[#F4F2EE] border border-[#D7D4CB]">
+            <article key={scene.index} className="flex flex-col rounded-[18px] overflow-hidden bg-[#F4F2EE] border border-[#D7D4CB]">
               <div className="aspect-[4/3] overflow-hidden bg-[#D7D4CB]">
                 <img
                   src={scene.image}
@@ -146,7 +146,7 @@ export function ProductDetailHighlights() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Interactive Architectural Silhouette Diagram */}
-          <div className="lg:col-span-6 bg-[#EAE6DD] border border-[#D7D4CB] p-6 sm:p-10">
+          <div className="lg:col-span-6 rounded-[18px] bg-[#EAE6DD] border border-[#D7D4CB] p-6 sm:p-10">
             <div className="flex items-center justify-between text-xs tracking-[0.18em] uppercase text-[#567065] mb-6">
               <span>PROPORTION SCHEMATIC</span>
               <span>{activeDetail.garment}</span>
@@ -208,7 +208,7 @@ export function ProductDetailHighlights() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveId(item.id)}
-                  className={`w-full text-left p-5 border transition-colors ${
+                  className={`w-full text-left p-5 rounded-[18px] border transition-colors ${
                     isActive
                       ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
                       : 'bg-[#EAE6DD] text-[#173D32] border-[#D7D4CB] hover:border-[#173D32]'
@@ -265,7 +265,7 @@ export function BrandStory({ onNavigate }: EditorialSectionProps) {
           <button
             type="button"
             onClick={() => onNavigate({ page: 'about' })}
-            className="px-7 py-3.5 border border-[#EAE6DD]/60 text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#173D32] hover:border-[#EAE6DD] transition-colors"
+            className="px-7 py-3.5 rounded-[18px] border border-[#EAE6DD]/60 text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#173D32] hover:border-[#EAE6DD] transition-colors"
           >
             DISCOVER BAZA VERO
           </button>

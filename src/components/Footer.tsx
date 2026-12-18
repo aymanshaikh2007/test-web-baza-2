@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BazaVeroLogo } from './BazaVeroLogo';
 import { AppRoute } from './MegaMenu';
 
@@ -7,6 +7,8 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const [creditOpen, setCreditOpen] = useState(false);
+
   return (
     <footer className="w-full bg-[#173D32] text-[#EAE6DD] pt-16 pb-12 border-t border-[#0F2820]">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
@@ -147,9 +149,53 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#C5C1BA]">
-          <p>Copyright 2026 Baza Vero.</p>
-          <p className="tracking-[0.18em] uppercase">India · ESTD 2026</p>
+        <div className="pt-8 grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-xs text-[#C5C1BA] text-center">
+          <p className="md:text-left">© 2026 Baza Vero. All rights reserved.</p>
+
+          <div
+            className="group relative inline-grid place-items-center justify-self-center tracking-[0.18em] uppercase"
+            onMouseLeave={() => setCreditOpen(false)}
+          >
+            <button
+              type="button"
+              aria-expanded={creditOpen}
+              onClick={() => setCreditOpen((v) => !v)}
+              className={`col-start-1 row-start-1 whitespace-nowrap cursor-pointer transition-all duration-300 hover:text-[#EAE6DD] focus-visible:outline-none ${
+                creditOpen
+                  ? 'opacity-0 invisible pointer-events-none'
+                  : 'opacity-100 visible group-hover:opacity-0 group-hover:invisible group-focus-within:opacity-0 group-focus-within:invisible'
+              }`}
+            >
+              CRAFTED BY NAFX ↗
+            </button>
+
+            <span
+              className={`col-start-1 row-start-1 inline-flex items-center gap-5 whitespace-nowrap transition-all duration-300 ${
+                creditOpen
+                  ? 'opacity-100 visible pointer-events-auto'
+                  : 'opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto'
+              }`}
+            >
+              <a
+                href="https://nafx.xyz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative hover:text-[#EAE6DD] transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:bg-current after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+              >
+                Visit Website ↗
+              </a>
+              <a
+                href="https://www.instagram.com/nafx.co/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative hover:text-[#EAE6DD] transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:bg-current after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+              >
+                Instagram ↗
+              </a>
+            </span>
+          </div>
+
+          <p className="tracking-[0.18em] uppercase md:text-right">INDIA · ESTD 2026</p>
         </div>
       </div>
     </footer>

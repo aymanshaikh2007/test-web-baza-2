@@ -33,7 +33,7 @@ export function Newsletter() {
         {submittedEmail ? (
           <div
             role="status"
-            className="mt-8 p-5 bg-[#F4F2EE] border border-[#173D32]/30 text-sm text-[#173D32]"
+            className="mt-8 p-5 rounded-[18px] bg-[#F4F2EE] border border-[#173D32]/30 text-sm text-[#173D32]"
           >
             Recorded <span className="font-medium">{submittedEmail}</span> for Baza Vero collection updates.
           </div>
@@ -52,11 +52,11 @@ export function Newsletter() {
                   if (error) setError('');
                 }}
                 placeholder="Enter your email address"
-                className="flex-1 h-12 px-4 bg-[#F4F2EE] border border-[#C5C1BA] text-sm text-[#173D32] placeholder:text-[#809288] focus:outline-none focus:border-[#173D32]"
+                className="flex-1 h-12 px-4 rounded-[18px] bg-[#F4F2EE] border border-[#C5C1BA] text-sm text-[#173D32] placeholder:text-[#809288] focus:outline-none focus:border-[#173D32]"
               />
               <button
                 type="submit"
-                className="h-12 px-7 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors whitespace-nowrap shrink-0"
+                className="h-12 px-7 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors whitespace-nowrap shrink-0"
               >
                 Subscribe
               </button>

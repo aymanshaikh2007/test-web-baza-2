@@ -167,6 +167,39 @@ export function toggleSelectedViewSide(
   };
 }
 
+export interface HoverGuardInput {
+  pointerType: string;
+  isDragging: boolean;
+  nowMs: number;
+  suppressUntilMs: number;
+  pointerX: number;
+  pointerY: number;
+  anchor: { x: number; y: number } | null;
+  moveThresholdPx?: number;
+}
+
+export function shouldTriggerHoverSelect({
+  pointerType,
+  isDragging,
+  nowMs,
+  suppressUntilMs,
+  pointerX,
+  pointerY,
+  anchor,
+  moveThresholdPx = 12,
+}: HoverGuardInput): boolean {
+  if (pointerType !== 'mouse' || isDragging) {
+    return false;
+  }
+  if (nowMs < suppressUntilMs && anchor) {
+    const movedDist = Math.hypot(pointerX - anchor.x, pointerY - anchor.y);
+    if (movedDist < moveThresholdPx) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function stepPendulum(state: PendulumState, dtSeconds: number): PendulumState {
   const dt = Math.min(0.033, Math.max(0.001, dtSeconds));
   const acc = -PENDULUM_K * state.angle - PENDULUM_DAMPING * state.velocity;

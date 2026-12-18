@@ -5,6 +5,7 @@ import {
   computeRailPositions,
   resolveActiveProduct,
   selectProductById,
+  shouldTriggerHoverSelect,
   stepGarmentIndex,
   stepPendulum,
   stepSelectedProduct,
@@ -123,4 +124,130 @@ test('Scenario E: rapid repeated stepping across entire wardrobe stays synchroni
   }
   const expectedReverse = ALL_PRODUCTS[ALL_PRODUCTS.length - 3];
   assert.equal(resolveActiveProduct(ALL_PRODUCTS, state.activeProductId).product.id, expectedReverse.id);
+});
+
+test('shouldTriggerHoverSelect allows desktop hover sweeps while blocking touch, drag, and stationary-cursor animation shifts', () => {
+  // Desktop hover on idle rail succeeds
+  assert.equal(
+    shouldTriggerHoverSelect({
+      pointerType: 'mouse',
+      isDragging: false,
+      nowMs: 1000,
+      suppressUntilMs: 0,
+      pointerX: 200,
+      pointerY: 300,
+      anchor: null,
+    }),
+    true
+  );
+
+  // Touch pointer never triggers hover selection
+  assert.equal(
+    shouldTriggerHoverSelect({
+      pointerType: 'touch',
+      isDragging: false,
+      nowMs: 1000,
+      suppressUntilMs: 0,
+      pointerX: 200,
+      pointerY: 300,
+      anchor: null,
+    }),
+    false
+  );
+
+  // Active rail drag never triggers hover selection
+  assert.equal(
+    shouldTriggerHoverSelect({
+      pointerType: 'mouse',
+      isDragging: true,
+      nowMs: 1000,
+      suppressUntilMs: 0,
+      pointerX: 400,
+      pointerY: 300,
+      anchor: { x: 200, y: 300 },
+    }),
+    false
+  );
+
+  // Stationary cursor during 540ms slide animation is suppressed
+  assert.equal(
+    shouldTriggerHoverSelect({
+      pointerType: 'mouse',
+      isDragging: false,
+      nowMs: 1200,
+      suppressUntilMs: 1540,
+      pointerX: 204,
+      pointerY: 302,
+      anchor: { x: 200, y: 300 },
+    }),
+    false
+  );
+
+  // Deliberate cursor sweep (>= 12px) to another garment succeeds even during transition
+  assert.equal(
+    shouldTriggerHoverSelect({
+      pointerType: 'mouse',
+      isDragging: false,
+      nowMs: 1200,
+      suppressUntilMs: 1540,
+      pointerX: 250,
+      pointerY: 300,
+      anchor: { x: 200, y: 300 },
+    }),
+    true
+  );
+
+  // After transition settles, even stationary pointerenter succeeds
+  assert.equal(
+    shouldTriggerHoverSelect({
+      pointerType: 'mouse',
+      isDragging: false,
+      nowMs: 1600,
+      suppressUntilMs: 1540,
+      pointerX: 200,
+      pointerY: 300,
+      anchor: { x: 200, y: 300 },
+    }),
+    true
+  );
+});
+
+test('Hover restore 6-step sequence: A FRONT -> B FRONT -> B BACK -> C FRONT -> slide -> repeat', () => {
+  const [prodA, prodB, prodC, prodD] = ALL_PRODUCTS;
+  let state: WardrobeSelectionState = {
+    activeProductId: prodD.id,
+    viewSide: 'back',
+  };
+
+  for (let round = 0; round < 3; round++) {
+    // 1. Hover over Product A -> FRONT appears
+    state = selectProductById(ALL_PRODUCTS, state, prodA.id);
+    assert.equal(state.activeProductId, prodA.id);
+    assert.equal(state.viewSide, 'front');
+
+    // 2. Hover over Product B -> Product B FRONT appears
+    state = selectProductById(ALL_PRODUCTS, state, prodB.id);
+    assert.equal(state.activeProductId, prodB.id);
+    assert.equal(state.viewSide, 'front');
+
+    // 3. Switch Product B to BACK -> BACK appears
+    state = toggleSelectedViewSide(state, 'back');
+    assert.equal(state.activeProductId, prodB.id);
+    assert.equal(state.viewSide, 'back');
+
+    // 4. Hover over Product C -> Product C FRONT appears (no stale BACK)
+    state = selectProductById(ALL_PRODUCTS, state, prodC.id);
+    assert.equal(state.activeProductId, prodC.id);
+    assert.equal(state.viewSide, 'front');
+
+    // 5. Slide horizontally to next product -> Product D becomes active on FRONT
+    const stepped = stepSelectedProduct(ALL_PRODUCTS, state, 1);
+    state = stepped.state;
+    assert.equal(state.activeProductId, prodD.id);
+    assert.equal(state.viewSide, 'front');
+
+    // Toggle BACK before next cycle to stress stale BACK clearing
+    state = toggleSelectedViewSide(state, 'back');
+    assert.equal(state.viewSide, 'back');
+  }
 });

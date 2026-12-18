@@ -47,7 +47,7 @@ export function SearchDrawer({ onNavigate }: SearchDrawerProps) {
             animate={{ y: 0 }}
             exit={{ y: '-100%' }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full bg-[#EAE6DD] text-[#173D32] border-b border-[#D7D4CB] max-h-[85vh] overflow-y-auto"
+            className="relative z-10 w-full rounded-b-[18px] overflow-x-hidden overflow-y-auto bg-[#EAE6DD] text-[#173D32] border-b border-[#D7D4CB] max-h-[85vh]"
           >
             <div className="max-w-[1200px] mx-auto px-6 sm:px-10 py-8">
               <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#C5C1BA]">
@@ -86,7 +86,7 @@ export function SearchDrawer({ onNavigate }: SearchDrawerProps) {
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="px-3 py-1 text-xs bg-[#F4F2EE] border border-[#D7D4CB] hover:border-[#173D32] transition-colors"
+                    className="px-3 py-1 rounded-[18px] text-xs bg-[#F4F2EE] border border-[#D7D4CB] hover:border-[#173D32] transition-colors"
                   >
                     {term}
                   </button>
@@ -115,7 +115,7 @@ export function SearchDrawer({ onNavigate }: SearchDrawerProps) {
                         key={item.id}
                         type="button"
                         onClick={() => handleSelect(item.slug)}
-                        className="flex items-center gap-4 p-4 bg-[#F4F2EE] border border-[#D7D4CB] hover:border-[#173D32] text-left transition-colors"
+                        className="flex items-center gap-4 p-4 rounded-[18px] bg-[#F4F2EE] border border-[#D7D4CB] hover:border-[#173D32] text-left transition-colors"
                       >
                         <span
                           className="w-10 h-12 shrink-0 border border-[#173D32]/20"

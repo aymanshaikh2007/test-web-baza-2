@@ -27,7 +27,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
             <button
               type="button"
               onClick={() => onNavigate({ page: 'collections', filter: 'all' })}
-              className="px-7 py-3.5 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
+              className="px-7 py-3.5 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
             >
               Explore Release 01
             </button>
@@ -35,7 +35,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
         </div>
 
         <div className="lg:col-span-6">
-          <div className="aspect-[3/4] overflow-hidden bg-[#D7D4CB]">
+          <div className="aspect-[3/4] rounded-[18px] overflow-hidden bg-[#D7D4CB]">
             <img
               src={CAMPAIGN_ASSETS.brandIntro}
               alt="Baza Vero brand philosophy portrait"
@@ -116,7 +116,7 @@ export function ContactPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-[#F4F2EE] border border-[#D7D4CB] p-6 sm:p-10">
+        <div className="lg:col-span-7 rounded-[18px] bg-[#F4F2EE] border border-[#D7D4CB] p-6 sm:p-10">
           {sent ? (
             <div className="py-10 space-y-4">
               <p className="text-xs tracking-[0.2em] uppercase text-[#A5634B]">MESSAGE RECEIVED</p>
@@ -146,7 +146,7 @@ export function ContactPage() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full h-11 px-4 bg-[#EAE6DD] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                  className="w-full h-11 px-4 rounded-[18px] bg-[#EAE6DD] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                 />
               </div>
 
@@ -159,7 +159,7 @@ export function ContactPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-11 px-4 bg-[#EAE6DD] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                  className="w-full h-11 px-4 rounded-[18px] bg-[#EAE6DD] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                 />
               </div>
 
@@ -171,7 +171,7 @@ export function ContactPage() {
                   id="cnt-subject"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="w-full h-11 px-4 bg-[#EAE6DD] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                  className="w-full h-11 px-4 rounded-[18px] bg-[#EAE6DD] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                 >
                   <option value="Sizing & Catalogue Inquiry">Sizing & Catalogue Inquiry</option>
                   <option value="The Pair Release Inquiry">The Pair Release Inquiry</option>
@@ -189,7 +189,7 @@ export function ContactPage() {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full p-4 bg-[#EAE6DD] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
+                  className="w-full p-4 rounded-[18px] bg-[#EAE6DD] border border-[#C5C1BA] text-sm focus:outline-none focus:border-[#173D32]"
                 />
               </div>
 
@@ -201,7 +201,7 @@ export function ContactPage() {
 
               <button
                 type="submit"
-                className="px-8 py-3.5 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
+                className="px-8 py-3.5 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
               >
                 Send Message
               </button>
@@ -229,7 +229,7 @@ export function AccountPage({ onNavigate }: { onNavigate: (route: AppRoute) => v
           <button
             type="button"
             onClick={openCart}
-            className="px-6 py-3 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.2em] uppercase whitespace-nowrap"
+            className="px-6 py-3 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.2em] uppercase whitespace-nowrap"
           >
             Open Bag ({summary.totalItems})
           </button>
@@ -240,7 +240,7 @@ export function AccountPage({ onNavigate }: { onNavigate: (route: AppRoute) => v
             LOGGED REQUESTS & ORDERS
           </h2>
           {orders.length === 0 ? (
-            <div className="p-8 bg-[#F4F2EE] border border-[#D7D4CB] space-y-4">
+            <div className="p-8 rounded-[18px] bg-[#F4F2EE] border border-[#D7D4CB] space-y-4">
               <p className="text-sm text-[#567065]">
                 No garment orders or release requests have been recorded on this device yet.
               </p>
@@ -257,7 +257,7 @@ export function AccountPage({ onNavigate }: { onNavigate: (route: AppRoute) => v
               {orders.map((order) => (
                 <div
                   key={order.id}
-                  className="p-6 bg-[#F4F2EE] border border-[#D7D4CB] space-y-3"
+                  className="p-6 rounded-[18px] bg-[#F4F2EE] border border-[#D7D4CB] space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7D4CB] pb-3">
                     <span className="font-display text-xl tracking-[0.1em] tabular-nums">

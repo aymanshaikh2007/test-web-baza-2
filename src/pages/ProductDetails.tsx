@@ -113,7 +113,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                       onClick={() => onNavigate({ page: 'product', slug: item.slug })}
                       aria-label={`Switch to ${item.name}`}
                       title={item.name}
-                      className={`flex items-center gap-2 px-3 py-2 border text-xs transition-colors cursor-pointer ${
+                      className={`flex items-center gap-2 px-3 py-2 rounded-[18px] border text-xs transition-colors cursor-pointer ${
                         active
                           ? 'border-[#173D32] bg-[#F4F2EE] font-medium'
                           : 'border-[#D7D4CB] hover:border-[#173D32]'
@@ -160,7 +160,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                       type="button"
                       disabled={!size.available}
                       onClick={() => setSelectedSize(size.label)}
-                      className={`h-11 text-xs tracking-[0.16em] uppercase border tabular-nums transition-colors ${
+                      className={`h-11 rounded-[18px] text-xs tracking-[0.16em] uppercase border tabular-nums transition-colors ${
                         active
                           ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32] font-medium'
                           : size.available
@@ -181,7 +181,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
             {/* Quantity & Add to Bag */}
             <div className="pt-5 border-t border-[#D7D4CB] space-y-3">
               <div className="flex items-center gap-4">
-                <div className="inline-flex items-center border border-[#C5C1BA] bg-[#F4F2EE] h-12">
+                <div className="inline-flex items-center rounded-[18px] overflow-hidden border border-[#C5C1BA] bg-[#F4F2EE] h-12">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -206,7 +206,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                 <button
                   type="button"
                   onClick={() => addItem(product, selectedSize, quantity)}
-                  className="flex-1 h-12 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
+                  className="flex-1 h-12 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#0F2820] transition-colors"
                 >
                   Add to Bag
                 </button>
@@ -214,7 +214,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
 
               {/* Shop The Pair Option */}
               {product.category === 'shirt' && (
-                <div className="p-4 bg-[#F4F2EE] border border-[#D7D4CB] space-y-3">
+                <div className="p-4 rounded-[18px] bg-[#F4F2EE] border border-[#D7D4CB] space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="font-display text-lg tracking-[0.1em]">
@@ -245,7 +245,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                             key={t.id}
                             type="button"
                             onClick={() => setSelectedTrouserId(t.id)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[18px] text-xs border cursor-pointer ${
                               trouser.id === t.id
                                 ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
                                 : 'bg-[#EAE6DD] text-[#173D32] border-[#C5C1BA]'
@@ -271,7 +271,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                             key={ts.label}
                             type="button"
                             onClick={() => setTrouserPairSize(ts.label)}
-                            className={`px-3 py-1.5 text-xs border tabular-nums cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-[18px] text-xs border tabular-nums cursor-pointer ${
                               trouserPairSize === ts.label
                                 ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
                                 : 'bg-[#EAE6DD] text-[#173D32] border-[#C5C1BA]'
@@ -286,7 +286,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                         onClick={() =>
                           addPair(product, selectedSize, trouser, trouserPairSize, quantity)
                         }
-                        className="w-full py-3 bg-[#A5634B] text-[#FEFEFE] text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#7C4A38] transition-colors"
+                        className="w-full py-3 rounded-[18px] bg-[#A5634B] text-[#FEFEFE] text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#7C4A38] transition-colors"
                       >
                         Add Complete Pair to Bag
                       </button>
@@ -372,7 +372,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
           aria-modal="true"
           aria-label="Size Guide"
         >
-          <div className="w-full max-w-xl bg-[#EAE6DD] text-[#173D32] border border-[#D7D4CB] p-6 sm:p-8">
+          <div className="w-full max-w-xl rounded-[18px] bg-[#EAE6DD] text-[#173D32] border border-[#D7D4CB] p-6 sm:p-8">
             <div className="flex items-center justify-between pb-4 border-b border-[#D7D4CB]">
               <h2 className="font-display text-2xl tracking-[0.1em]">
                 {product.category === 'trouser' ? 'TROUSER SIZE GUIDE' : 'SHIRT SIZE GUIDE'}
