@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { PacificBazaMark } from './BazaVeroLogo';
 
 export function Loader() {
   const [visible, setVisible] = useState<boolean>(() => {
@@ -17,7 +16,7 @@ export function Loader() {
     if (!visible) return;
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 680);
+    }, 3000);
     return () => window.clearTimeout(timer);
   }, [visible]);
 
@@ -38,7 +37,16 @@ export function Loader() {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center gap-4"
           >
-            <PacificBazaMark color="#EAE6DD" className="w-10 h-12" />
+            <span className="relative block overflow-hidden select-none w-[228px] sm:w-[276px] md:w-[320px] max-w-[78vw] aspect-[3121/1235]">
+              <img
+                src="/assets/aistudio/Dark-2-transparent_2b616e0d.png"
+                alt="BAZA VERO — ESTD 2026"
+                draggable={false}
+                loading="eager"
+                decoding="sync"
+                className="absolute max-w-none w-[131.24%] h-[331.66%] -left-[15.92%] -top-[113.12%] pointer-events-none"
+              />
+            </span>
             <p className="font-display text-2xl tracking-[0.28em] text-[#EAE6DD]">
               MAN MODE ON
             </p>

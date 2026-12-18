@@ -445,7 +445,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     <section
       aria-label="BAZA VERO Interactive Wardrobe Showroom"
       onKeyDown={handleKeyDown}
-      className="relative w-full pt-[96px] md:pt-[104px] min-h-screen lg:h-screen lg:min-h-[680px] lg:max-h-[1040px] flex flex-col justify-between overflow-hidden select-none text-[#173D32] border-b border-[#D7D4CB]"
+      className="relative isolate z-0 w-full pt-[96px] md:pt-[104px] min-h-screen lg:h-screen lg:min-h-[680px] lg:max-h-[1040px] flex flex-col justify-between overflow-hidden select-none text-[#173D32] border-b border-[#D7D4CB]"
       style={{
         background:
           'radial-gradient(110% 88% at 50% 42%, #F4F2EE 0%, #EAE6DD 62%, #DDD8CD 100%)',
