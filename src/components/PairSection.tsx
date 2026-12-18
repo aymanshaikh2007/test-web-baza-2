@@ -32,7 +32,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
               type="button"
               onClick={() => onNavigate({ page: 'product', slug: selectedShirt.slug })}
               aria-label={`Inspect ${selectedShirt.name}`}
-              className="aspect-[3/4] bg-[#F4F2EE] flex items-center justify-center overflow-hidden cursor-pointer group"
+              className="aspect-[3/4] rounded-[18px] bg-[#F4F2EE] flex items-center justify-center overflow-hidden cursor-pointer group"
             >
               {selectedShirt.realProductImages[0] ? (
                 <img
@@ -50,7 +50,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
               type="button"
               onClick={() => onNavigate({ page: 'product', slug: selectedTrouser.slug })}
               aria-label={`Inspect ${selectedTrouser.name}`}
-              className="aspect-[3/4] bg-[#F4F2EE] flex items-center justify-center overflow-hidden cursor-pointer group"
+              className="aspect-[3/4] rounded-[18px] bg-[#F4F2EE] flex items-center justify-center overflow-hidden cursor-pointer group"
             >
               {selectedTrouser.realProductImages[0] ? (
                 <img

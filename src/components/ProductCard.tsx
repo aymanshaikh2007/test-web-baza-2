@@ -15,7 +15,7 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
 
   return (
     <article
-      className="group flex flex-col bg-[#EAE6DD] border border-[#D7D4CB] transition-transform duration-300 hover:-translate-y-0.5"
+      className="group flex flex-col rounded-[18px] overflow-hidden bg-[#EAE6DD] border border-[#D7D4CB] transition-transform duration-300 hover:-translate-y-0.5"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -23,7 +23,7 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
         type="button"
         onClick={() => onSelect(product.slug)}
         aria-label={`View ${product.name}`}
-        className="relative aspect-[3/4] w-full overflow-hidden bg-[#F4F2EE] text-left focus-visible:outline-2 focus-visible:outline-[#173D32]"
+        className="relative aspect-[3/4] w-full rounded-t-[18px] overflow-hidden bg-[#F4F2EE] text-left focus-visible:outline-2 focus-visible:outline-[#173D32]"
       >
         {hasRealImages ? (
           <>

@@ -28,7 +28,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
   return (
     <div className="space-y-4">
-      <div className="relative aspect-[3/4] w-full bg-[#F4F2EE] border border-[#D7D4CB] overflow-hidden flex items-center justify-center">
+      <div className="relative aspect-[3/4] w-full rounded-[18px] bg-[#F4F2EE] border border-[#D7D4CB] overflow-hidden flex items-center justify-center">
         {hasReal ? (
           <img
             key={activeUrl}

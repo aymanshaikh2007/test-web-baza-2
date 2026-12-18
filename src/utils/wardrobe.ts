@@ -86,6 +86,87 @@ export function stepGarmentIndex(current: number, delta: number, total: number):
   return (((current + delta) % total) + total) % total;
 }
 
+export type GarmentViewSide = 'front' | 'back';
+
+export interface WardrobeSelectionState {
+  activeProductId: string;
+  viewSide: GarmentViewSide;
+}
+
+export interface IdentifiedProduct {
+  id: string;
+}
+
+export function resolveActiveProduct<T extends IdentifiedProduct>(
+  products: readonly T[],
+  activeProductId: string
+): { product: T; index: number } {
+  const idx = products.findIndex((p) => p.id === activeProductId);
+  const safeIndex = idx >= 0 ? idx : 0;
+  return {
+    product: products[safeIndex],
+    index: safeIndex,
+  };
+}
+
+export function selectProductById<T extends IdentifiedProduct>(
+  products: readonly T[],
+  current: WardrobeSelectionState,
+  productId: string
+): WardrobeSelectionState {
+  const exists = products.some((p) => p.id === productId);
+  if (!exists || current.activeProductId === productId) {
+    return current;
+  }
+  return {
+    activeProductId: productId,
+    viewSide: 'front',
+  };
+}
+
+export function stepSelectedProduct<T extends IdentifiedProduct>(
+  products: readonly T[],
+  current: WardrobeSelectionState,
+  delta: number
+): {
+  state: WardrobeSelectionState;
+  nextProduct: T | undefined;
+  nextIndex: number;
+  previousIndex: number;
+} {
+  if (products.length === 0) {
+    return {
+      state: current,
+      nextProduct: undefined,
+      nextIndex: 0,
+      previousIndex: 0,
+    };
+  }
+  const { index: previousIndex } = resolveActiveProduct(products, current.activeProductId);
+  const nextIndex = stepGarmentIndex(previousIndex, delta, products.length);
+  const nextProduct = products[nextIndex];
+  return {
+    state: {
+      activeProductId: nextProduct.id,
+      viewSide: 'front',
+    },
+    nextProduct,
+    nextIndex,
+    previousIndex,
+  };
+}
+
+export function toggleSelectedViewSide(
+  current: WardrobeSelectionState,
+  side: GarmentViewSide
+): WardrobeSelectionState {
+  if (current.viewSide === side) return current;
+  return {
+    ...current,
+    viewSide: side,
+  };
+}
+
 export function stepPendulum(state: PendulumState, dtSeconds: number): PendulumState {
   const dt = Math.min(0.033, Math.max(0.001, dtSeconds));
   const acc = -PENDULUM_K * state.angle - PENDULUM_DAMPING * state.velocity;

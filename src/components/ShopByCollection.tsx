@@ -60,13 +60,13 @@ export function ShopByCollection({ onNavigate }: ShopByCollectionProps) {
             return (
               <article
                 key={collection.id}
-                className="group flex flex-col bg-[#EAE6DD] border border-[#D7D4CB] transition-transform duration-300 hover:-translate-y-0.5"
+                className="group flex flex-col rounded-[18px] overflow-hidden bg-[#EAE6DD] border border-[#D7D4CB] transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <button
                   type="button"
                   onClick={() => onNavigate(route)}
                   aria-label={`Open ${collection.title} collection`}
-                  className="aspect-[4/3] w-full overflow-hidden bg-[#F4F2EE] text-left focus-visible:outline-2 focus-visible:outline-[#173D32] cursor-pointer flex items-center justify-center"
+                  className="aspect-[4/3] w-full rounded-t-[18px] overflow-hidden bg-[#F4F2EE] text-left focus-visible:outline-2 focus-visible:outline-[#173D32] cursor-pointer flex items-center justify-center"
                 >
                   {previewImage ? (
                     <img

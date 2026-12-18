@@ -1,7 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ALL_PRODUCTS, Product } from '../data/products';
-import { computeRailPositions, stepGarmentIndex, stepPendulum } from '../utils/wardrobe';
+import {
+  GarmentViewSide,
+  WardrobeSelectionState,
+  computeRailPositions,
+  resolveActiveProduct,
+  selectProductById,
+  stepPendulum,
+  stepSelectedProduct,
+  toggleSelectedViewSide,
+} from '../utils/wardrobe';
 import { HangingGarmentSvg } from './HangingGarmentSvg';
 import { AppRoute } from './MegaMenu';
 
@@ -9,9 +17,29 @@ interface InteractiveWardrobeProps {
   onNavigate: (route: AppRoute) => void;
 }
 
+interface DragState {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  lastX: number;
+  accumDx: number;
+  stepped: boolean;
+  active: boolean;
+  lockedAxis: 'x' | 'y' | null;
+}
+
+const DRAG_STEP_PX = 52;
+const FLICK_STEP_PX = 24;
+const WHEEL_STEP_PX = 44;
+const WHEEL_COOLDOWN_MS = 150;
+
 export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
   const railAreaRef = useRef<HTMLDivElement>(null);
-  const swipeStartRef = useRef<{ x: number; lastX: number } | null>(null);
+  const dragRef = useRef<DragState | null>(null);
+  const didDragRef = useRef(false);
+  const lastInputWasKeyboardRef = useRef(false);
+  const wheelAccumRef = useRef(0);
+  const lastWheelStepAtRef = useRef(0);
   const swingRefs = useRef<Array<HTMLDivElement | null>>([]);
   const anglesRef = useRef<Array<{ angle: number; velocity: number }>>(
     ALL_PRODUCTS.map(() => ({ angle: 0, velocity: 0 }))
@@ -20,10 +48,19 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
   const lastFrameRef = useRef(0);
 
   const [containerSize, setContainerSize] = useState({ width: 1280, height: 480 });
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [viewSide, setViewSide] = useState<'front' | 'back'>('front');
+  const [selection, setSelection] = useState<WardrobeSelectionState>(() => ({
+    activeProductId: ALL_PRODUCTS[0].id,
+    viewSide: 'front',
+  }));
 
-  const activeProduct: Product = ALL_PRODUCTS[selectedIndex] ?? ALL_PRODUCTS[0];
+  const { product: activeProduct, index: activeIndex } = useMemo(
+    () => resolveActiveProduct(ALL_PRODUCTS, selection.activeProductId),
+    [selection.activeProductId]
+  );
+  const viewSide = selection.viewSide;
+
+  const activeIndexRef = useRef(activeIndex);
+  activeIndexRef.current = activeIndex;
 
   const prefersReduced =
     typeof window !== 'undefined' &&
@@ -47,7 +84,31 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     return () => ro.disconnect();
   }, []);
 
-  const maxByHeight = Math.max(210, containerSize.height - 64);
+  // Track whether focus shifts originate from keyboard vs pointer
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === 'Tab' ||
+        e.key === 'ArrowLeft' ||
+        e.key === 'ArrowRight' ||
+        e.key === 'Enter' ||
+        e.key === ' '
+      ) {
+        lastInputWasKeyboardRef.current = true;
+      }
+    };
+    const onPointerDown = () => {
+      lastInputWasKeyboardRef.current = false;
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('pointerdown', onPointerDown, true);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('pointerdown', onPointerDown, true);
+    };
+  }, []);
+
+  const maxByHeight = Math.max(200, containerSize.height - 82);
   const maxByWidth =
     containerSize.width < 460
       ? 244
@@ -59,7 +120,10 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
   const garmentHeight = Math.min(maxByHeight, maxByWidth);
   const frontWidth = Math.round(garmentHeight * 0.72);
   const sideWidth = Math.round(garmentHeight * 0.30);
-  const railTop = Math.max(20, Math.round((containerSize.height - garmentHeight) * 0.34));
+  const railTop = Math.max(
+    16,
+    Math.round((containerSize.height - garmentHeight * 1.09) * 0.30)
+  );
   const railBarOffset = Math.max(6, Math.round(garmentHeight * 0.022));
 
   const layout = useMemo(
@@ -69,9 +133,9 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
         garmentCount: ALL_PRODUCTS.length,
         frontWidth,
         sideWidth,
-        activeIndex: selectedIndex,
+        activeIndex,
       }),
-    [containerSize.width, frontWidth, sideWidth, selectedIndex]
+    [containerSize.width, frontWidth, sideWidth, activeIndex]
   );
 
   // Pendulum swing animation loop
@@ -127,39 +191,55 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     kickPendulum();
   }, [kickPendulum, prefersReduced]);
 
-  const selectGarment = useCallback(
-    (idx: number) => {
-      if (idx === selectedIndex) return;
-      const dir = idx > selectedIndex ? 1 : -1;
-      setSelectedIndex(idx);
-      setViewSide('front');
-      impulseGarment(idx, dir * 16);
+  const selectGarmentById = useCallback(
+    (productId: string) => {
+      setSelection((prev) => {
+        const next = selectProductById(ALL_PRODUCTS, prev, productId);
+        if (next === prev) return prev;
+        const prevIdx = resolveActiveProduct(ALL_PRODUCTS, prev.activeProductId).index;
+        const nextIdx = resolveActiveProduct(ALL_PRODUCTS, next.activeProductId).index;
+        const dir = nextIdx >= prevIdx ? 1 : -1;
+        impulseGarment(nextIdx, dir * 16);
+        return next;
+      });
     },
-    [impulseGarment, selectedIndex]
+    [impulseGarment]
   );
-
-  const handleGarmentClick = (idx: number, product: Product) => {
-    if (idx === selectedIndex) {
-      onNavigate({ page: 'product', slug: product.slug });
-    } else {
-      selectGarment(idx);
-    }
-  };
 
   const handleStep = useCallback(
     (delta: number) => {
-      const nextIdx = stepGarmentIndex(selectedIndex, delta, ALL_PRODUCTS.length);
-      setSelectedIndex(nextIdx);
-      setViewSide('front');
-      impulseGarment(nextIdx, delta * 18);
+      setSelection((prev) => {
+        const result = stepSelectedProduct(ALL_PRODUCTS, prev, delta);
+        impulseGarment(result.nextIndex, delta * 18);
+        return result.state;
+      });
     },
-    [impulseGarment, selectedIndex]
+    [impulseGarment]
   );
 
-  const handleSideToggle = (side: 'front' | 'back') => {
-    if (side === viewSide) return;
-    setViewSide(side);
-    impulseGarment(selectedIndex, side === 'back' ? 12 : -12);
+  const handleSideToggle = useCallback(
+    (side: GarmentViewSide) => {
+      setSelection((prev) => {
+        const next = toggleSelectedViewSide(prev, side);
+        if (next === prev) return prev;
+        const idx = resolveActiveProduct(ALL_PRODUCTS, prev.activeProductId).index;
+        impulseGarment(idx, side === 'back' ? 12 : -12);
+        return next;
+      });
+    },
+    [impulseGarment]
+  );
+
+  const handleGarmentClick = (product: Product) => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
+    if (product.id === activeProduct.id) {
+      onNavigate({ page: 'product', slug: product.slug });
+    } else {
+      selectGarmentById(product.id);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
@@ -172,8 +252,122 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     }
   };
 
-  // Pointer/swipe brushing across the rail
+  // Horizontal trackpad / wheel navigation on the rail
+  useEffect(() => {
+    const el = railAreaRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) {
+        return;
+      }
+      e.preventDefault();
+      const now = performance.now();
+      wheelAccumRef.current += e.deltaX;
+
+      if (
+        Math.abs(wheelAccumRef.current) >= WHEEL_STEP_PX &&
+        now - lastWheelStepAtRef.current >= WHEEL_COOLDOWN_MS
+      ) {
+        const dir = wheelAccumRef.current > 0 ? 1 : -1;
+        wheelAccumRef.current = 0;
+        lastWheelStepAtRef.current = now;
+        handleStep(dir);
+      }
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [handleStep]);
+
+  // Unified pointer drag / touch swipe along the wardrobe rail
+  useEffect(() => {
+    const handleWindowPointerMove = (e: PointerEvent) => {
+      const drag = dragRef.current;
+      if (!drag || e.pointerId !== drag.pointerId) return;
+
+      const totalDx = e.clientX - drag.startX;
+      const totalDy = e.clientY - drag.startY;
+      const dx = e.clientX - drag.lastX;
+      drag.lastX = e.clientX;
+
+      if (!drag.lockedAxis) {
+        if (Math.abs(totalDx) < 8 && Math.abs(totalDy) < 8) {
+          return;
+        }
+        if (Math.abs(totalDy) > Math.abs(totalDx) * 1.15) {
+          drag.lockedAxis = 'y';
+          dragRef.current = null;
+          return;
+        }
+        drag.lockedAxis = 'x';
+        drag.active = true;
+        didDragRef.current = true;
+      }
+
+      if (drag.lockedAxis === 'x') {
+        if (Math.abs(dx) > 1) {
+          impulseGarment(activeIndexRef.current, dx * 0.35);
+        }
+        drag.accumDx += dx;
+        while (Math.abs(drag.accumDx) >= DRAG_STEP_PX) {
+          const delta = drag.accumDx < 0 ? 1 : -1;
+          drag.accumDx += drag.accumDx < 0 ? DRAG_STEP_PX : -DRAG_STEP_PX;
+          drag.stepped = true;
+          handleStep(delta);
+        }
+      }
+    };
+
+    const handleWindowPointerEnd = (e: PointerEvent) => {
+      const drag = dragRef.current;
+      if (!drag || e.pointerId !== drag.pointerId) return;
+
+      if (
+        e.type === 'pointerup' &&
+        drag.lockedAxis === 'x' &&
+        !drag.stepped &&
+        Math.abs(e.clientX - drag.startX) >= FLICK_STEP_PX
+      ) {
+        handleStep(e.clientX - drag.startX < 0 ? 1 : -1);
+      }
+
+      dragRef.current = null;
+      if (didDragRef.current) {
+        window.setTimeout(() => {
+          didDragRef.current = false;
+        }, 0);
+      }
+    };
+
+    window.addEventListener('pointermove', handleWindowPointerMove);
+    window.addEventListener('pointerup', handleWindowPointerEnd);
+    window.addEventListener('pointercancel', handleWindowPointerEnd);
+    return () => {
+      window.removeEventListener('pointermove', handleWindowPointerMove);
+      window.removeEventListener('pointerup', handleWindowPointerEnd);
+      window.removeEventListener('pointercancel', handleWindowPointerEnd);
+    };
+  }, [handleStep, impulseGarment]);
+
+  const handleRailPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    didDragRef.current = false;
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: e.clientX,
+      accumDx: 0,
+      stepped: false,
+      active: false,
+      lockedAxis: null,
+    };
+  };
+
+  // Gentle pendulum brush when sweeping mouse across idle rail
   const handleRailPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current?.active) return;
     if (e.pointerType === 'mouse' && Math.abs(e.movementX) > 0) {
       const rect = e.currentTarget.getBoundingClientRect();
       const pointerX = e.clientX - rect.left;
@@ -183,31 +377,6 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
           impulseGarment(idx, e.movementX * 0.25 * (1 - dist / (frontWidth * 0.85)));
         }
       });
-    }
-  };
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    const t = e.touches[0];
-    swipeStartRef.current = { x: t.clientX, lastX: t.clientX };
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!swipeStartRef.current) return;
-    const t = e.touches[0];
-    const dx = t.clientX - swipeStartRef.current.lastX;
-    swipeStartRef.current.lastX = t.clientX;
-    if (Math.abs(dx) > 2) {
-      impulseGarment(selectedIndex, dx * 0.45);
-    }
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!swipeStartRef.current) return;
-    const t = e.changedTouches[0];
-    const totalDx = t.clientX - swipeStartRef.current.x;
-    swipeStartRef.current = null;
-    if (Math.abs(totalDx) > 36) {
-      handleStep(totalDx < 0 ? 1 : -1);
     }
   };
 
@@ -231,24 +400,13 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
         </h2>
       </div>
 
-      {/* Horizontal Clothing Rail Stage + Previous / Next Arrows */}
+      {/* Horizontal Clothing Rail Stage (Drag, Swipe, Wheel, or Click) */}
       <div className="relative w-full max-w-[1440px] mx-auto flex-1 min-h-[300px] sm:min-h-[380px] flex items-center">
-        <button
-          type="button"
-          onClick={() => handleStep(-1)}
-          aria-label="Previous garment"
-          className="absolute left-2.5 sm:left-6 lg:left-10 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-11 sm:h-11 border border-[#173D32]/30 bg-[#F4F2EE]/90 text-[#173D32] flex items-center justify-center hover:bg-[#173D32] hover:text-[#EAE6DD] hover:border-[#173D32] transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-
         <div
           ref={railAreaRef}
+          onPointerDown={handleRailPointerDown}
           onPointerMove={handleRailPointerMove}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          className="relative w-full h-full flex items-center overflow-hidden touch-pan-y"
+          className="relative w-full h-full flex items-center overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing"
           role="list"
           aria-label="Hanging Baza Vero garments"
         >
@@ -294,7 +452,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
           {ALL_PRODUCTS.map((product, idx) => {
             const pos = layout.items[idx] ?? { centerX: 0, zIndex: 10, isFront: false };
             const isFront = pos.isFront;
-            const isSelected = idx === selectedIndex;
+            const isSelected = product.id === activeProduct.id;
             const imgs = product.wardrobeImages;
 
             return (
@@ -308,13 +466,12 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
                     : `Select ${product.name}`
                 }
                 aria-pressed={isSelected}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') {
-                    selectGarment(idx);
+                onFocus={() => {
+                  if (lastInputWasKeyboardRef.current) {
+                    selectGarmentById(product.id);
                   }
                 }}
-                onFocus={() => selectGarment(idx)}
-                onClick={() => handleGarmentClick(idx, product)}
+                onClick={() => handleGarmentClick(product)}
                 style={{
                   width: `${frontWidth}px`,
                   height: `${garmentHeight}px`,
@@ -425,19 +582,10 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
             );
           })}
         </div>
-
-        <button
-          type="button"
-          onClick={() => handleStep(1)}
-          aria-label="Next garment"
-          className="absolute right-2.5 sm:right-6 lg:right-10 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-11 sm:h-11 border border-[#173D32]/30 bg-[#F4F2EE]/90 text-[#173D32] flex items-center justify-center hover:bg-[#173D32] hover:text-[#EAE6DD] hover:border-[#173D32] transition-colors cursor-pointer"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
       </div>
 
       {/* Bottom Selected Garment Bar: ONLY Product Name + FRONT / BACK */}
-      <div className="px-6 sm:px-10 pb-7 sm:pb-9 pt-2 flex flex-col items-center justify-center gap-3 text-center">
+      <div className="px-6 sm:px-10 pb-7 sm:pb-9 pt-6 sm:pt-7 flex flex-col items-center justify-center gap-3 text-center">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'product', slug: activeProduct.slug })}
