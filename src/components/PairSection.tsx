@@ -12,11 +12,12 @@ interface PairSectionProps {
 export function PairSection({ onNavigate }: PairSectionProps) {
   const { addPair, addItem } = useCart();
   const [selectedShirtIndex, setSelectedShirtIndex] = useState(0);
+  const [selectedTrouserIndex, setSelectedTrouserIndex] = useState(0);
   const [shirtSize, setShirtSize] = useState('M');
   const [trouserSize, setTrouserSize] = useState('32');
 
-  const selectedShirt = SHIRT_PRODUCTS[selectedShirtIndex];
-  const trouser = TROUSER_PRODUCTS[0];
+  const selectedShirt = SHIRT_PRODUCTS[selectedShirtIndex] ?? SHIRT_PRODUCTS[0];
+  const selectedTrouser = TROUSER_PRODUCTS[selectedTrouserIndex] ?? TROUSER_PRODUCTS[0];
 
   return (
     <section
@@ -27,12 +28,42 @@ export function PairSection({ onNavigate }: PairSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Coordinated Garment System Preview */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div className="aspect-[3/4] bg-[#F4F2EE]">
-              <GarmentPlate product={selectedShirt} view="front" />
-            </div>
-            <div className="aspect-[3/4] bg-[#F4F2EE]">
-              <GarmentPlate product={trouser} view="front" />
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'product', slug: selectedShirt.slug })}
+              aria-label={`Inspect ${selectedShirt.name}`}
+              className="aspect-[3/4] bg-[#F4F2EE] flex items-center justify-center overflow-hidden cursor-pointer group"
+            >
+              {selectedShirt.realProductImages[0] ? (
+                <img
+                  src={selectedShirt.realProductImages[0]}
+                  alt={selectedShirt.name}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="w-full h-full object-contain p-6 drop-shadow-[0_14px_20px_rgba(10,27,22,0.16)] transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              ) : (
+                <GarmentPlate product={selectedShirt} view="front" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'product', slug: selectedTrouser.slug })}
+              aria-label={`Inspect ${selectedTrouser.name}`}
+              className="aspect-[3/4] bg-[#F4F2EE] flex items-center justify-center overflow-hidden cursor-pointer group"
+            >
+              {selectedTrouser.realProductImages[0] ? (
+                <img
+                  src={selectedTrouser.realProductImages[0]}
+                  alt={selectedTrouser.name}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="w-full h-full object-contain p-6 drop-shadow-[0_14px_20px_rgba(10,27,22,0.16)] transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              ) : (
+                <GarmentPlate product={selectedTrouser} view="front" />
+              )}
+            </button>
           </div>
 
           {/* Right: Pair Architecture & Controls */}
@@ -49,10 +80,10 @@ export function PairSection({ onNavigate }: PairSectionProps) {
             </h2>
 
             <p className="mt-6 text-sm sm:text-base text-[#D7D4CB] leading-relaxed">
-              Baza Vero designs loose-fit formal shirts and high-rise pleated trousers as one unified proportion. Select your colourway and size combination below.
+              Baza Vero designs loose-fit formal shirts and formal trousers as one unified proportion. Select your shirt, trouser, and size combination below.
             </p>
 
-            {/* Colourway Switcher */}
+            {/* Shirt Colourway Switcher */}
             <div className="mt-8">
               <div className="flex items-center justify-between text-xs tracking-[0.18em] uppercase text-[#C5C1BA] mb-3">
                 <span>Shirt Colourway</span>
@@ -68,7 +99,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                       onClick={() => setSelectedShirtIndex(idx)}
                       aria-label={`Select ${shirt.name}`}
                       aria-pressed={active}
-                      className={`flex flex-col items-center gap-1.5 p-2 border transition-colors ${
+                      className={`flex flex-col items-center gap-1.5 p-2 border transition-colors cursor-pointer ${
                         active
                           ? 'border-[#EAE6DD] bg-[#0F2820]'
                           : 'border-[#567065]/40 hover:border-[#EAE6DD]/60'
@@ -80,6 +111,41 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                       />
                       <span className="text-[10px] tracking-[0.12em] uppercase text-[#EAE6DD] truncate w-full text-center">
                         {shirt.name.replace('THE ', '')}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Trouser Selector */}
+            <div className="mt-5">
+              <div className="flex items-center justify-between text-xs tracking-[0.18em] uppercase text-[#C5C1BA] mb-2.5">
+                <span>Trouser</span>
+                <span className="text-[#EAE6DD]">{selectedTrouser.name}</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5">
+                {TROUSER_PRODUCTS.map((trouser, idx) => {
+                  const active = idx === selectedTrouserIndex;
+                  return (
+                    <button
+                      key={trouser.id}
+                      type="button"
+                      onClick={() => setSelectedTrouserIndex(idx)}
+                      aria-label={`Select ${trouser.name}`}
+                      aria-pressed={active}
+                      className={`flex items-center gap-2 p-2.5 border transition-colors cursor-pointer ${
+                        active
+                          ? 'border-[#EAE6DD] bg-[#0F2820]'
+                          : 'border-[#567065]/40 hover:border-[#EAE6DD]/60'
+                      }`}
+                    >
+                      <span
+                        className="w-4 h-4 shrink-0 border border-[#EAE6DD]/25"
+                        style={{ backgroundColor: trouser.colourHex }}
+                      />
+                      <span className="text-[10px] tracking-[0.12em] uppercase text-[#EAE6DD] truncate">
+                        {trouser.colourName}
                       </span>
                     </button>
                   );
@@ -99,7 +165,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                       key={s.label}
                       type="button"
                       onClick={() => setShirtSize(s.label)}
-                      className={`min-w-[42px] h-10 px-3 text-xs tracking-[0.14em] border transition-colors ${
+                      className={`min-w-[42px] h-10 px-3 text-xs tracking-[0.14em] border transition-colors cursor-pointer ${
                         shirtSize === s.label
                           ? 'bg-[#EAE6DD] text-[#173D32] border-[#EAE6DD] font-medium'
                           : 'border-[#567065]/60 text-[#EAE6DD] hover:border-[#EAE6DD]'
@@ -116,12 +182,12 @@ export function PairSection({ onNavigate }: PairSectionProps) {
                   Trouser Waist
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {trouser.sizes.map((s) => (
+                  {selectedTrouser.sizes.map((s) => (
                     <button
                       key={s.label}
                       type="button"
                       onClick={() => setTrouserSize(s.label)}
-                      className={`min-w-[42px] h-10 px-3 text-xs tracking-[0.14em] border transition-colors tabular-nums ${
+                      className={`min-w-[42px] h-10 px-3 text-xs tracking-[0.14em] border transition-colors tabular-nums cursor-pointer ${
                         trouserSize === s.label
                           ? 'bg-[#EAE6DD] text-[#173D32] border-[#EAE6DD] font-medium'
                           : 'border-[#567065]/60 text-[#EAE6DD] hover:border-[#EAE6DD]'
@@ -139,8 +205,8 @@ export function PairSection({ onNavigate }: PairSectionProps) {
               <div className="flex items-center justify-between text-xs text-[#C5C1BA]">
                 <span>Pair Pricing</span>
                 <span className="tabular-nums text-[#EAE6DD]">
-                  {selectedShirt.priceInr !== null && trouser.priceInr !== null
-                    ? formatProductPrice(selectedShirt.priceInr + trouser.priceInr)
+                  {selectedShirt.priceInr !== null && selectedTrouser.priceInr !== null
+                    ? formatProductPrice(selectedShirt.priceInr + selectedTrouser.priceInr)
                     : 'Catalogue Confirmation Pending'}
                 </span>
               </div>
@@ -148,15 +214,15 @@ export function PairSection({ onNavigate }: PairSectionProps) {
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   type="button"
-                  onClick={() => addPair(selectedShirt, shirtSize, trouser, trouserSize, 1)}
-                  className="flex-1 px-6 py-4 bg-[#EAE6DD] text-[#173D32] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#FEFEFE] transition-colors whitespace-nowrap"
+                  onClick={() => addPair(selectedShirt, shirtSize, selectedTrouser, trouserSize, 1)}
+                  className="flex-1 px-6 py-4 bg-[#EAE6DD] text-[#173D32] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#FEFEFE] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   SHOP THE PAIR
                 </button>
                 <button
                   type="button"
                   onClick={() => addItem(selectedShirt, shirtSize, 1)}
-                  className="px-5 py-4 border border-[#EAE6DD]/60 text-[#EAE6DD] text-xs tracking-[0.2em] uppercase hover:bg-[#0F2820] transition-colors whitespace-nowrap"
+                  className="px-5 py-4 border border-[#EAE6DD]/60 text-[#EAE6DD] text-xs tracking-[0.2em] uppercase hover:bg-[#0F2820] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Shirt Only
                 </button>
@@ -165,7 +231,7 @@ export function PairSection({ onNavigate }: PairSectionProps) {
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'product', slug: selectedShirt.slug })}
-                className="text-xs tracking-[0.18em] uppercase text-[#CEB2A3] hover:text-[#EAE6DD] transition-colors"
+                className="text-xs tracking-[0.18em] uppercase text-[#CEB2A3] hover:text-[#EAE6DD] transition-colors cursor-pointer"
               >
                 Inspect {selectedShirt.name} Details →
               </button>

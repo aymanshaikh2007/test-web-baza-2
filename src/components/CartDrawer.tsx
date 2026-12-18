@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { ALL_PRODUCTS } from '../data/products';
 import { formatProductPrice, validateEmailAddress } from '../utils/catalogue';
 import { AppRoute } from './MegaMenu';
 
@@ -148,14 +149,28 @@ export function CartDrawer({ onNavigate }: CartDrawerProps) {
                 <ul className="divide-y divide-[#D7D4CB]">
                   {items.map((item) => (
                     <li key={item.key} className="py-5 first:pt-0 flex gap-4">
-                      <div
-                        className="w-16 h-20 shrink-0 border border-[#D7D4CB] flex items-end p-1.5"
-                        style={{ backgroundColor: item.colourHex }}
-                      >
-                        <span className="text-[9px] tracking-[0.14em] uppercase bg-[#EAE6DD] text-[#173D32] px-1 py-0.5">
-                          {item.size}
-                        </span>
-                      </div>
+                      {(() => {
+                        const prod = ALL_PRODUCTS.find((p) => p.id === item.productId);
+                        const thumb = prod?.realProductImages[0];
+                        return (
+                          <div
+                            className="relative w-16 h-20 shrink-0 border border-[#D7D4CB] flex items-end p-1 bg-[#F4F2EE] overflow-hidden"
+                            style={!thumb ? { backgroundColor: item.colourHex } : undefined}
+                          >
+                            {thumb && (
+                              <img
+                                src={thumb}
+                                alt={item.name}
+                                referrerPolicy="no-referrer"
+                                className="absolute inset-0 w-full h-full object-contain p-1"
+                              />
+                            )}
+                            <span className="relative z-10 text-[9px] tracking-[0.14em] uppercase bg-[#EAE6DD] text-[#173D32] px-1 py-0.5">
+                              {item.size}
+                            </span>
+                          </div>
+                        );
+                      })()}
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2">

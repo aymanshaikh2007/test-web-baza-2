@@ -16,7 +16,7 @@ export function ShopByCollection({ onNavigate }: ShopByCollectionProps) {
   };
 
   const previewProductFor = (slug: string) => {
-    if (slug === 'trousers') return TROUSER_PRODUCTS[0];
+    if (slug === 'trousers') return TROUSER_PRODUCTS[1] ?? TROUSER_PRODUCTS[0]; // The Grey Trouser
     if (slug === 'the-pair') return SHIRT_PRODUCTS[5]; // The Rosewood
     return SHIRT_PRODUCTS[0]; // The Pine
   };
@@ -55,6 +55,7 @@ export function ShopByCollection({ onNavigate }: ShopByCollectionProps) {
           {COLLECTIONS.map((collection) => {
             const previewProduct = previewProductFor(collection.slug);
             const route = collectionRoute(collection.slug);
+            const previewImage = previewProduct.realProductImages[0];
 
             return (
               <article
@@ -65,9 +66,19 @@ export function ShopByCollection({ onNavigate }: ShopByCollectionProps) {
                   type="button"
                   onClick={() => onNavigate(route)}
                   aria-label={`Open ${collection.title} collection`}
-                  className="aspect-[4/3] w-full overflow-hidden bg-[#F4F2EE] text-left focus-visible:outline-2 focus-visible:outline-[#173D32] cursor-pointer"
+                  className="aspect-[4/3] w-full overflow-hidden bg-[#F4F2EE] text-left focus-visible:outline-2 focus-visible:outline-[#173D32] cursor-pointer flex items-center justify-center"
                 >
-                  <GarmentPlate product={previewProduct} view="front" />
+                  {previewImage ? (
+                    <img
+                      src={previewImage}
+                      alt={collection.title}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      className="w-full h-full object-contain p-5 drop-shadow-[0_12px_18px_rgba(10,27,22,0.14)] transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <GarmentPlate product={previewProduct} view="front" />
+                  )}
                 </button>
 
                 <div className="p-6 flex-1 flex flex-col justify-between gap-5">

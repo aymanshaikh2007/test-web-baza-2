@@ -150,29 +150,40 @@ export function ShirtsPage({ onNavigate }: { onNavigate: (route: AppRoute) => vo
 }
 
 export function TrousersPage({ onNavigate }: { onNavigate: (route: AppRoute) => void }) {
-  const trouser = TROUSER_PRODUCTS[0];
   return (
     <main className="pt-28 bg-[#EAE6DD] text-[#173D32]">
       <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-12 md:py-16 border-b border-[#D7D4CB]">
         <p className="text-xs tracking-[0.26em] uppercase text-[#A5634B] mb-3">
-          HIGH-RISE PLEATED TROUSERS
+          HIGH-RISE PLEATED &amp; FORMAL TROUSERS
         </p>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl tracking-[0.05em] leading-[0.95]">
-              THE TROUSER
+              THE TROUSERS
             </h1>
             <p className="mt-4 text-sm sm:text-base text-[#567065] max-w-xl leading-relaxed">
-              {trouser.shortDescription}
+              Tailored formal trousers engineered to anchor every Baza Vero shirt across Forest Charcoal, Grey, and Cream.
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onNavigate({ page: 'product', slug: trouser.slug })}
+            onClick={() => onNavigate({ page: 'collections', filter: 'pair' })}
             className="px-7 py-3.5 bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium w-fit whitespace-nowrap shrink-0 hover:bg-[#0F2820]"
           >
-            Inspect Trouser Details
+            Configure The Pair
           </button>
+        </div>
+      </section>
+
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-14 md:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {TROUSER_PRODUCTS.map((trouser) => (
+            <ProductCard
+              key={trouser.id}
+              product={trouser}
+              onSelect={(slug) => onNavigate({ page: 'product', slug })}
+            />
+          ))}
         </div>
       </section>
 

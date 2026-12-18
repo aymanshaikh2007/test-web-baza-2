@@ -87,7 +87,7 @@ export function MegaMenu({ activeMenu, onNavigate, onClose }: MegaMenuProps) {
 
         <div className="col-span-5">
           <p className="font-display text-sm tracking-[0.2em] text-[#567065] mb-4">
-            {activeMenu === 'trousers' ? 'HIGH-RISE PLEATED TROUSER' : 'THE SIX SHIRT COLOURWAYS'}
+            {activeMenu === 'trousers' ? 'FORMAL TROUSERS' : 'THE SIX SHIRT COLOURWAYS'}
           </p>
           {activeMenu === 'trousers' ? (
             <div className="space-y-4">

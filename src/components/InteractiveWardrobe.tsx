@@ -47,19 +47,20 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     return () => ro.disconnect();
   }, []);
 
-  const maxByHeight = Math.max(210, containerSize.height - 74);
+  const maxByHeight = Math.max(210, containerSize.height - 64);
   const maxByWidth =
     containerSize.width < 460
-      ? 248
+      ? 244
       : containerSize.width < 768
       ? 305
       : containerSize.width < 1100
-      ? 360
-      : 410;
+      ? 365
+      : 420;
   const garmentHeight = Math.min(maxByHeight, maxByWidth);
   const frontWidth = Math.round(garmentHeight * 0.72);
-  const sideWidth = Math.round(garmentHeight * 0.31);
-  const railTop = Math.max(28, Math.round((containerSize.height - garmentHeight) * 0.36));
+  const sideWidth = Math.round(garmentHeight * 0.30);
+  const railTop = Math.max(20, Math.round((containerSize.height - garmentHeight) * 0.34));
+  const railBarOffset = Math.max(6, Math.round(garmentHeight * 0.022));
 
   const layout = useMemo(
     () =>
@@ -121,7 +122,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
   useEffect(() => {
     if (prefersReduced) return;
     ALL_PRODUCTS.forEach((_, idx) => {
-      anglesRef.current[idx].velocity = (idx % 2 === 0 ? 1 : -1) * (10 + idx * 1.4);
+      anglesRef.current[idx].velocity = (idx % 2 === 0 ? 1 : -1) * (9 + idx * 1.2);
     });
     kickPendulum();
   }, [kickPendulum, prefersReduced]);
@@ -236,7 +237,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
           type="button"
           onClick={() => handleStep(-1)}
           aria-label="Previous garment"
-          className="absolute left-3 sm:left-6 lg:left-10 top-1/2 -translate-y-1/2 z-50 w-11 h-11 border border-[#173D32]/30 bg-[#F4F2EE]/90 text-[#173D32] flex items-center justify-center hover:bg-[#173D32] hover:text-[#EAE6DD] hover:border-[#173D32] transition-colors cursor-pointer"
+          className="absolute left-2.5 sm:left-6 lg:left-10 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-11 sm:h-11 border border-[#173D32]/30 bg-[#F4F2EE]/90 text-[#173D32] flex items-center justify-center hover:bg-[#173D32] hover:text-[#EAE6DD] hover:border-[#173D32] transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -257,9 +258,9 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
             style={{
               left: `${layout.railLeft}px`,
               width: `${layout.railWidth}px`,
-              top: `${railTop + 8}px`,
+              top: `${railTop + railBarOffset}px`,
             }}
-            className="absolute h-[7px] rounded-full z-0 pointer-events-none"
+            className="absolute h-[7px] rounded-full z-[2] pointer-events-none"
           >
             <div
               className="w-full h-full rounded-full"
@@ -291,10 +292,10 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
 
           {/* Hanging Garments */}
           {ALL_PRODUCTS.map((product, idx) => {
-            const pos = layout.items[idx] ?? { centerX: 0, zIndex: 1, isFront: false };
+            const pos = layout.items[idx] ?? { centerX: 0, zIndex: 10, isFront: false };
             const isFront = pos.isFront;
             const isSelected = idx === selectedIndex;
-            const hasRealImages = product.realProductImages.length > 0;
+            const imgs = product.wardrobeImages;
 
             return (
               <button
@@ -319,10 +320,10 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
                   height: `${garmentHeight}px`,
                   top: `${railTop}px`,
                   transform: `translate3d(${(pos.centerX - frontWidth / 2).toFixed(1)}px, ${
-                    isFront ? '10px' : '0px'
-                  }, 0) scale(${isFront ? 1.1 : 0.91})`,
+                    isFront ? '6px' : '0px'
+                  }, 0) scale(${isFront ? 1.09 : 0.91})`,
                   zIndex: pos.zIndex,
-                  opacity: isFront ? 1 : 0.85,
+                  opacity: isFront ? 1 : 0.88,
                   transition:
                     'transform 520ms cubic-bezier(0.65, 0, 0.35, 1), opacity 320ms ease',
                 }}
@@ -339,8 +340,8 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
                   {/* Side-Profile Resting Face */}
                   <div
                     style={{
-                      width: `${sideWidth}px`,
-                      marginLeft: `${-sideWidth / 2}px`,
+                      width: `${Math.round(sideWidth * 1.18)}px`,
+                      marginLeft: `${-Math.round(sideWidth * 1.18) / 2}px`,
                       backfaceVisibility: 'hidden',
                       transform: isFront ? 'rotateY(90deg)' : 'rotateY(0deg)',
                       opacity: isFront ? 0 : 1,
@@ -350,13 +351,17 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
                     }}
                     className="absolute top-0 left-1/2 h-full"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 opacity-[0.16] blur-[8px] translate-x-[7%] translate-y-[4%] brightness-0 pointer-events-none"
-                    >
+                    {imgs?.side ? (
+                      <img
+                        src={imgs.side}
+                        alt={`${product.name} hanging side view`}
+                        draggable={false}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-contain object-top drop-shadow-[5px_12px_10px_rgba(10,27,22,0.18)] pointer-events-none"
+                      />
+                    ) : (
                       <HangingGarmentSvg product={product} face="side" />
-                    </div>
-                    <HangingGarmentSvg product={product} face="side" />
+                    )}
                   </div>
 
                   {/* Front / Back Active Face with true two-sided 3D flip */}
@@ -381,18 +386,13 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
                       }}
                       className="absolute inset-0"
                     >
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 opacity-[0.22] blur-[12px] translate-x-[5%] translate-y-[6%] brightness-0 pointer-events-none"
-                      >
-                        <HangingGarmentSvg product={product} face="front" />
-                      </div>
-                      {hasRealImages ? (
+                      {imgs?.front ? (
                         <img
-                          src={product.realProductImages[0]}
+                          src={imgs.front}
                           alt={`${product.name} front`}
+                          draggable={false}
                           referrerPolicy="no-referrer"
-                          className="relative w-full h-full object-contain drop-shadow-[0_18px_24px_rgba(10,27,22,0.18)]"
+                          className="w-full h-full object-contain object-top drop-shadow-[8px_18px_14px_rgba(10,27,22,0.22)] pointer-events-none"
                         />
                       ) : (
                         <HangingGarmentSvg product={product} face="front" />
@@ -407,18 +407,13 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
                       }}
                       className="absolute inset-0"
                     >
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 opacity-[0.22] blur-[12px] translate-x-[5%] translate-y-[6%] brightness-0 pointer-events-none"
-                      >
-                        <HangingGarmentSvg product={product} face="back" />
-                      </div>
-                      {hasRealImages && product.realProductImages[1] ? (
+                      {imgs?.back ? (
                         <img
-                          src={product.realProductImages[1]}
+                          src={imgs.back}
                           alt={`${product.name} back`}
+                          draggable={false}
                           referrerPolicy="no-referrer"
-                          className="relative w-full h-full object-contain drop-shadow-[0_18px_24px_rgba(10,27,22,0.18)]"
+                          className="w-full h-full object-contain object-top drop-shadow-[8px_18px_14px_rgba(10,27,22,0.22)] pointer-events-none"
                         />
                       ) : (
                         <HangingGarmentSvg product={product} face="back" />
@@ -435,7 +430,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
           type="button"
           onClick={() => handleStep(1)}
           aria-label="Next garment"
-          className="absolute right-3 sm:right-6 lg:right-10 top-1/2 -translate-y-1/2 z-50 w-11 h-11 border border-[#173D32]/30 bg-[#F4F2EE]/90 text-[#173D32] flex items-center justify-center hover:bg-[#173D32] hover:text-[#EAE6DD] hover:border-[#173D32] transition-colors cursor-pointer"
+          className="absolute right-2.5 sm:right-6 lg:right-10 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-11 sm:h-11 border border-[#173D32]/30 bg-[#F4F2EE]/90 text-[#173D32] flex items-center justify-center hover:bg-[#173D32] hover:text-[#EAE6DD] hover:border-[#173D32] transition-colors cursor-pointer"
         >
           <ChevronRight className="w-5 h-5" />
         </button>

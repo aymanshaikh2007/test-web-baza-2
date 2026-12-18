@@ -21,7 +21,9 @@ interface ProductDetailsProps {
 export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
   const product: Product =
     ALL_PRODUCTS.find((p) => p.slug === slug) ?? SHIRT_PRODUCTS[0];
-  const trouser = TROUSER_PRODUCTS[0];
+  const [selectedTrouserId, setSelectedTrouserId] = useState(TROUSER_PRODUCTS[0].id);
+  const trouser =
+    TROUSER_PRODUCTS.find((t) => t.id === selectedTrouserId) ?? TROUSER_PRODUCTS[0];
 
   const { addItem, addPair } = useCart();
 
@@ -38,7 +40,13 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [product]);
 
-  const relatedProducts = SHIRT_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
+  const relatedProducts =
+    product.category === 'trouser'
+      ? [
+          ...TROUSER_PRODUCTS.filter((t) => t.id !== product.id),
+          ...SHIRT_PRODUCTS.slice(0, 2),
+        ].slice(0, 3)
+      : SHIRT_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
   const sizeGuide =
     product.category === 'trouser' ? SIZE_GUIDE_PLACEHOLDER.trouser : SIZE_GUIDE_PLACEHOLDER.shirt;
 
@@ -95,42 +103,36 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                 <span className="text-[#173D32] font-medium">{product.colourName}</span>
               </div>
 
-              {product.category === 'shirt' ? (
-                <div className="flex flex-wrap gap-2.5">
-                  {SHIRT_PRODUCTS.map((shirt) => {
-                    const active = shirt.id === product.id;
-                    return (
-                      <button
-                        key={shirt.id}
-                        type="button"
-                        onClick={() => onNavigate({ page: 'product', slug: shirt.slug })}
-                        aria-label={`Switch to ${shirt.name}`}
-                        title={shirt.name}
-                        className={`flex items-center gap-2 px-3 py-2 border text-xs transition-colors ${
-                          active
-                            ? 'border-[#173D32] bg-[#F4F2EE] font-medium'
-                            : 'border-[#D7D4CB] hover:border-[#173D32]'
-                        }`}
-                      >
-                        <span
-                          className="w-3.5 h-3.5 border border-[#173D32]/25"
-                          style={{ backgroundColor: shirt.colourHex }}
-                          aria-hidden="true"
-                        />
-                        <span>{shirt.name.replace('THE ', '')}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="inline-flex items-center gap-2.5 px-3 py-2 bg-[#F4F2EE] border border-[#173D32] text-xs">
-                  <span
-                    className="w-3.5 h-3.5 border border-[#173D32]/25"
-                    style={{ backgroundColor: product.colourHex }}
-                  />
-                  <span>{product.colourName}</span>
-                </div>
-              )}
+              <div className="flex flex-wrap gap-2.5">
+                {(product.category === 'shirt' ? SHIRT_PRODUCTS : TROUSER_PRODUCTS).map((item) => {
+                  const active = item.id === product.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => onNavigate({ page: 'product', slug: item.slug })}
+                      aria-label={`Switch to ${item.name}`}
+                      title={item.name}
+                      className={`flex items-center gap-2 px-3 py-2 border text-xs transition-colors cursor-pointer ${
+                        active
+                          ? 'border-[#173D32] bg-[#F4F2EE] font-medium'
+                          : 'border-[#D7D4CB] hover:border-[#173D32]'
+                      }`}
+                    >
+                      <span
+                        className="w-3.5 h-3.5 border border-[#173D32]/25"
+                        style={{ backgroundColor: item.colourHex }}
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {item.category === 'shirt'
+                          ? item.name.replace('THE ', '')
+                          : item.colourName}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Size Selection & Size Guide */}
@@ -234,6 +236,32 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                   {showPairPicker && (
                     <div className="pt-3 border-t border-[#D7D4CB] space-y-3">
                       <div className="flex items-center justify-between text-xs">
+                        <span className="text-[#567065]">Select Trouser</span>
+                        <span className="font-medium">{trouser.name}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {TROUSER_PRODUCTS.map((t) => (
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => setSelectedTrouserId(t.id)}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border cursor-pointer ${
+                              trouser.id === t.id
+                                ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
+                                : 'bg-[#EAE6DD] text-[#173D32] border-[#C5C1BA]'
+                            }`}
+                          >
+                            <span
+                              className="w-2.5 h-2.5 border border-black/20"
+                              style={{ backgroundColor: t.colourHex }}
+                              aria-hidden="true"
+                            />
+                            <span>{t.colourName}</span>
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs">
                         <span className="text-[#567065]">Trouser Waist Size</span>
                         <span className="tabular-nums font-medium">{trouserPairSize}</span>
                       </div>
@@ -243,7 +271,7 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
                             key={ts.label}
                             type="button"
                             onClick={() => setTrouserPairSize(ts.label)}
-                            className={`px-3 py-1.5 text-xs border tabular-nums ${
+                            className={`px-3 py-1.5 text-xs border tabular-nums cursor-pointer ${
                               trouserPairSize === ts.label
                                 ? 'bg-[#173D32] text-[#EAE6DD] border-[#173D32]'
                                 : 'bg-[#EAE6DD] text-[#173D32] border-[#C5C1BA]'
@@ -317,10 +345,10 @@ export function ProductDetails({ slug, onNavigate }: ProductDetailsProps) {
             </div>
             <button
               type="button"
-              onClick={() => onNavigate({ page: 'shirts' })}
-              className="text-xs tracking-[0.18em] uppercase border-b border-[#173D32] pb-1"
+              onClick={() => onNavigate({ page: product.category === 'trouser' ? 'trousers' : 'shirts' })}
+              className="text-xs tracking-[0.18em] uppercase border-b border-[#173D32] pb-1 cursor-pointer"
             >
-              All Six Shirts
+              {product.category === 'trouser' ? 'All Trousers' : 'All Six Shirts'}
             </button>
           </div>
 

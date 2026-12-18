@@ -14,6 +14,12 @@ export interface ProductSpecItem {
   isPlaceholder?: boolean;
 }
 
+export interface WardrobeImageSet {
+  front: string;
+  back: string;
+  side: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -36,6 +42,7 @@ export interface Product {
   pairCompatibleWith: string[];
   studioPreviewNote: string;
   realProductImages: string[];
+  wardrobeImages?: WardrobeImageSet;
 }
 
 export interface CampaignAssetPaths {
@@ -75,6 +82,8 @@ export const DEFAULT_TROUSER_SIZES: SizeEntry[] = [
   { label: '36', stock: null, available: true },
 ];
 
+const ALL_TROUSER_IDS = ['bv-trouser-pleated', 'bv-trouser-grey', 'bv-trouser-cream'];
+
 export const SHIRT_PRODUCTS: Product[] = [
   {
     id: 'bv-shirt-pine',
@@ -102,9 +111,18 @@ export const SHIRT_PRODUCTS: Product[] = [
       { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
       { label: 'Origin', value: 'Designed in India' },
     ],
-    pairCompatibleWith: ['bv-trouser-pleated'],
-    studioPreviewNote: 'Colourway plate · Final studio garment photography pending',
-    realProductImages: [],
+    pairCompatibleWith: ALL_TROUSER_IDS,
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/the-pine/front.png',
+      back: '/assets/products/the-pine/back.png',
+      side: '/assets/products/the-pine/side.png',
+    },
+    realProductImages: [
+      '/assets/products/the-pine/front.png',
+      '/assets/products/the-pine/back.png',
+      '/assets/products/the-pine/side.png',
+    ],
   },
   {
     id: 'bv-shirt-camel',
@@ -132,9 +150,18 @@ export const SHIRT_PRODUCTS: Product[] = [
       { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
       { label: 'Origin', value: 'Designed in India' },
     ],
-    pairCompatibleWith: ['bv-trouser-pleated'],
-    studioPreviewNote: 'Colourway plate · Final studio garment photography pending',
-    realProductImages: [],
+    pairCompatibleWith: ALL_TROUSER_IDS,
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/the-camel/front.png',
+      back: '/assets/products/the-camel/back.png',
+      side: '/assets/products/the-camel/side.png',
+    },
+    realProductImages: [
+      '/assets/products/the-camel/front.png',
+      '/assets/products/the-camel/back.png',
+      '/assets/products/the-camel/side.png',
+    ],
   },
   {
     id: 'bv-shirt-aubergine',
@@ -162,9 +189,18 @@ export const SHIRT_PRODUCTS: Product[] = [
       { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
       { label: 'Origin', value: 'Designed in India' },
     ],
-    pairCompatibleWith: ['bv-trouser-pleated'],
-    studioPreviewNote: 'Colourway plate · Final studio garment photography pending',
-    realProductImages: [],
+    pairCompatibleWith: ALL_TROUSER_IDS,
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/the-aubergine/front.png',
+      back: '/assets/products/the-aubergine/back.png',
+      side: '/assets/products/the-aubergine/side.png',
+    },
+    realProductImages: [
+      '/assets/products/the-aubergine/front.png',
+      '/assets/products/the-aubergine/back.png',
+      '/assets/products/the-aubergine/side.png',
+    ],
   },
   {
     id: 'bv-shirt-dusk',
@@ -192,9 +228,18 @@ export const SHIRT_PRODUCTS: Product[] = [
       { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
       { label: 'Origin', value: 'Designed in India' },
     ],
-    pairCompatibleWith: ['bv-trouser-pleated'],
-    studioPreviewNote: 'Colourway plate · Final studio garment photography pending',
-    realProductImages: [],
+    pairCompatibleWith: ALL_TROUSER_IDS,
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/the-dusk/front.png',
+      back: '/assets/products/the-dusk/back.png',
+      side: '/assets/products/the-dusk/side.png',
+    },
+    realProductImages: [
+      '/assets/products/the-dusk/front.png',
+      '/assets/products/the-dusk/back.png',
+      '/assets/products/the-dusk/side.png',
+    ],
   },
   {
     id: 'bv-shirt-taupe',
@@ -222,9 +267,18 @@ export const SHIRT_PRODUCTS: Product[] = [
       { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
       { label: 'Origin', value: 'Designed in India' },
     ],
-    pairCompatibleWith: ['bv-trouser-pleated'],
-    studioPreviewNote: 'Colourway plate · Final studio garment photography pending',
-    realProductImages: [],
+    pairCompatibleWith: ALL_TROUSER_IDS,
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/the-taupe/front.png',
+      back: '/assets/products/the-taupe/back.png',
+      side: '/assets/products/the-taupe/side.png',
+    },
+    realProductImages: [
+      '/assets/products/the-taupe/front.png',
+      '/assets/products/the-taupe/back.png',
+      '/assets/products/the-taupe/side.png',
+    ],
   },
   {
     id: 'bv-shirt-rosewood',
@@ -252,9 +306,18 @@ export const SHIRT_PRODUCTS: Product[] = [
       { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
       { label: 'Origin', value: 'Designed in India' },
     ],
-    pairCompatibleWith: ['bv-trouser-pleated'],
-    studioPreviewNote: 'Colourway plate · Final studio garment photography pending',
-    realProductImages: [],
+    pairCompatibleWith: ALL_TROUSER_IDS,
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/the-rosewood/front.png',
+      back: '/assets/products/the-rosewood/back.png',
+      side: '/assets/products/the-rosewood/side.png',
+    },
+    realProductImages: [
+      '/assets/products/the-rosewood/front.png',
+      '/assets/products/the-rosewood/back.png',
+      '/assets/products/the-rosewood/side.png',
+    ],
   },
 ];
 
@@ -286,8 +349,95 @@ export const TROUSER_PRODUCTS: Product[] = [
       { label: 'Origin', value: 'Designed in India' },
     ],
     pairCompatibleWith: SHIRT_PRODUCTS.map((s) => s.id),
-    studioPreviewNote: 'Garment plate · Final studio trouser photography pending',
-    realProductImages: [],
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/high-rise-pleated-trouser/front.png',
+      back: '/assets/products/high-rise-pleated-trouser/back.png',
+      side: '/assets/products/high-rise-pleated-trouser/side.png',
+    },
+    realProductImages: [
+      '/assets/products/high-rise-pleated-trouser/front.png',
+      '/assets/products/high-rise-pleated-trouser/back.png',
+      '/assets/products/high-rise-pleated-trouser/side.png',
+    ],
+  },
+  {
+    id: 'bv-trouser-grey',
+    slug: 'the-grey-trouser',
+    name: 'THE GREY TROUSER',
+    subtitle: 'Formal Trousers',
+    category: 'trouser',
+    colourName: 'Grey',
+    colourHex: '#5A5856',
+    colourSecondaryHex: '#3F3D3B',
+    priceInr: null,
+    pricePlaceholderLabel: 'Price Pending Confirmation',
+    shortDescription:
+      'Formal trousers in grey. Final product description pending confirmation.',
+    editorialNote:
+      'Designed as an essential neutral formal trouser companion for the Baza Vero shirt collection. Additional editorial notes pending confirmation.',
+    fabricComposition: null,
+    careNote: 'Care instructions to be confirmed upon final garment tag release.',
+    sizes: DEFAULT_TROUSER_SIZES,
+    details: [
+      { label: 'Category', value: 'Formal Trousers' },
+      { label: 'Colour', value: 'Grey' },
+      { label: 'Fit & Pleats', value: 'Pending Catalogue Specification', isPlaceholder: true },
+      { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
+      { label: 'Sizing Matrix', value: 'Pending Final Confirmation', isPlaceholder: true },
+      { label: 'Origin', value: 'Designed in India' },
+    ],
+    pairCompatibleWith: SHIRT_PRODUCTS.map((s) => s.id),
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/the-grey-trouser/front.png',
+      back: '/assets/products/the-grey-trouser/back.png',
+      side: '/assets/products/the-grey-trouser/side.png',
+    },
+    realProductImages: [
+      '/assets/products/the-grey-trouser/front.png',
+      '/assets/products/the-grey-trouser/back.png',
+      '/assets/products/the-grey-trouser/side.png',
+    ],
+  },
+  {
+    id: 'bv-trouser-cream',
+    slug: 'the-cream-trouser',
+    name: 'THE CREAM TROUSER',
+    subtitle: 'Formal Trousers',
+    category: 'trouser',
+    colourName: 'Cream',
+    colourHex: '#A8947C',
+    colourSecondaryHex: '#877560',
+    priceInr: null,
+    pricePlaceholderLabel: 'Price Pending Confirmation',
+    shortDescription:
+      'Formal trousers in warm cream. Final product description pending confirmation.',
+    editorialNote:
+      'Designed as a light neutral formal trouser companion for the Baza Vero shirt collection. Additional editorial notes pending confirmation.',
+    fabricComposition: null,
+    careNote: 'Care instructions to be confirmed upon final garment tag release.',
+    sizes: DEFAULT_TROUSER_SIZES,
+    details: [
+      { label: 'Category', value: 'Formal Trousers' },
+      { label: 'Colour', value: 'Cream' },
+      { label: 'Fit & Pleats', value: 'Pending Catalogue Specification', isPlaceholder: true },
+      { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
+      { label: 'Sizing Matrix', value: 'Pending Final Confirmation', isPlaceholder: true },
+      { label: 'Origin', value: 'Designed in India' },
+    ],
+    pairCompatibleWith: SHIRT_PRODUCTS.map((s) => s.id),
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/products/the-cream-trouser/front.png',
+      back: '/assets/products/the-cream-trouser/back.png',
+      side: '/assets/products/the-cream-trouser/side.png',
+    },
+    realProductImages: [
+      '/assets/products/the-cream-trouser/front.png',
+      '/assets/products/the-cream-trouser/back.png',
+      '/assets/products/the-cream-trouser/side.png',
+    ],
   },
 ];
 

@@ -32,17 +32,17 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
               alt={`${product.name} — ${product.subtitle}`}
               referrerPolicy="no-referrer"
               loading="lazy"
-              className={`w-full h-full object-cover transition-opacity duration-500 ${
+              className={`w-full h-full object-contain p-5 drop-shadow-[0_12px_18px_rgba(10,27,22,0.14)] transition-opacity duration-500 ${
                 hovered && product.realProductImages[1] ? 'opacity-0' : 'opacity-100'
               }`}
             />
             {product.realProductImages[1] && (
               <img
                 src={product.realProductImages[1]}
-                alt={`${product.name} alternate angle`}
+                alt={`${product.name} back view`}
                 referrerPolicy="no-referrer"
                 loading="lazy"
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+                className={`absolute inset-0 w-full h-full object-contain p-5 drop-shadow-[0_12px_18px_rgba(10,27,22,0.14)] transition-opacity duration-500 ${
                   hovered ? 'opacity-100' : 'opacity-0'
                 }`}
               />

@@ -47,11 +47,11 @@ export const COLLECTIONS: CollectionInfo[] = [
   {
     id: 'release-01-trousers',
     slug: 'trousers',
-    title: 'THE HIGH-RISE TROUSER',
-    subtitle: 'Double-Pleated Architectural Drape',
+    title: 'THE TROUSERS',
+    subtitle: 'High-Rise Pleated Formal Trousers',
     description:
       'Designed to sit at the natural waist and balance the relaxed volume of every Baza Vero shirt.',
-    productIds: ['bv-trouser-pleated'],
+    productIds: ['bv-trouser-pleated', 'bv-trouser-grey', 'bv-trouser-cream'],
   },
   {
     id: 'release-01-pair',
@@ -68,6 +68,8 @@ export const COLLECTIONS: CollectionInfo[] = [
       'bv-shirt-taupe',
       'bv-shirt-rosewood',
       'bv-trouser-pleated',
+      'bv-trouser-grey',
+      'bv-trouser-cream',
     ],
   },
 ];
