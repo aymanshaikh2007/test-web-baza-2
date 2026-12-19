@@ -1,5 +1,6 @@
 import React from 'react';
 import { InteractiveWardrobe } from '../components/InteractiveWardrobe';
+import { WardrobeTransitionCta } from '../components/WardrobeTransitionCta';
 import { Hero } from '../components/Hero';
 import { BrandIntroduction } from '../components/BrandIntroduction';
 import { ShopByCollection } from '../components/ShopByCollection';
@@ -23,6 +24,9 @@ export function Home({ onNavigate }: HomeProps) {
     <main>
       {/* PAGE 1: WARDROBE SHOWROOM */}
       <InteractiveWardrobe onNavigate={onNavigate} />
+
+      {/* TRANSITION CTA TO 04 · COORDINATED ARCHITECTURE */}
+      <WardrobeTransitionCta />
 
       {/* PAGE 2: CINEMATIC HERO */}
       <Hero onNavigate={onNavigate} />
