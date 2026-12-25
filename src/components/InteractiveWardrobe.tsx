@@ -11,8 +11,94 @@ import {
   stepSelectedProduct,
   toggleSelectedViewSide,
 } from '../utils/wardrobe';
+import {
+  ImageLoadEntry,
+  areUrlsSettled,
+  buildWardrobePreloadPlan,
+  collectAllWardrobeUrls,
+  getImageSnapshotMap,
+  prioritizeWardrobeSelection,
+  startWardrobePreload,
+  subscribeImageCache,
+} from '../utils/imagePreloader';
 import { HangingGarmentSvg } from './HangingGarmentSvg';
 import { AppRoute } from './MegaMenu';
+
+const ALL_WARDROBE_URLS = collectAllWardrobeUrls(ALL_PRODUCTS);
+const INITIAL_CRITICAL_URLS = buildWardrobePreloadPlan(
+  ALL_PRODUCTS,
+  ALL_PRODUCTS[0].id,
+  'front'
+).criticalVisible;
+
+interface WardrobeGarmentFaceProps {
+  url?: string;
+  entry?: ImageLoadEntry;
+  alt: string;
+  product: Product;
+  face: 'front' | 'back' | 'side';
+  isPriority: boolean;
+  dropShadowClass: string;
+}
+
+function WardrobeGarmentFace({
+  url,
+  entry,
+  alt,
+  product,
+  face,
+  isPriority,
+  dropShadowClass,
+}: WardrobeGarmentFaceProps) {
+  if (!url) {
+    return <HangingGarmentSvg product={product} face={face} />;
+  }
+
+  if (entry?.status === 'ready') {
+    return (
+      <img
+        src={url}
+        alt={alt}
+        width={entry.width > 0 ? entry.width : undefined}
+        height={entry.height > 0 ? entry.height : undefined}
+        decoding="sync"
+        loading="eager"
+        fetchPriority={isPriority ? 'high' : 'auto'}
+        draggable={false}
+        referrerPolicy="no-referrer"
+        className={`w-full h-full object-contain object-top ${dropShadowClass} pointer-events-none opacity-100 transition-opacity duration-300 ease-out`}
+      />
+    );
+  }
+
+  if (entry?.status === 'error') {
+    return (
+      <div
+        role="img"
+        aria-label={`${product.name} image unavailable`}
+        className="w-full h-full flex flex-col items-center justify-center rounded-[12px] border border-[#173D32]/15 bg-[#F4F2EE]/65 px-2 text-center pointer-events-none"
+      >
+        <span
+          className="w-4 h-4 rounded-full border border-[#173D32]/20 shrink-0"
+          style={{ backgroundColor: product.colourHex }}
+          aria-hidden="true"
+        />
+        {face !== 'side' && (
+          <span className="mt-2 font-display text-xs tracking-[0.14em] text-[#173D32]/70 uppercase">
+            {product.name}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="w-full h-full rounded-[12px] bg-[#D7D4CB]/30 pointer-events-none"
+    />
+  );
+}
 
 interface InteractiveWardrobeProps {
   onNavigate: (route: AppRoute) => void;
@@ -58,6 +144,15 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     activeProductId: ALL_PRODUCTS[0].id,
     viewSide: 'front',
   }));
+  const [imageStates, setImageStates] = useState<Record<string, ImageLoadEntry>>(() =>
+    getImageSnapshotMap(ALL_WARDROBE_URLS)
+  );
+  const entranceSwungRef = useRef(false);
+
+  const initialReady = useMemo(
+    () => areUrlsSettled(INITIAL_CRITICAL_URLS, imageStates),
+    [imageStates]
+  );
 
   const { product: activeProduct, index: activeIndex } = useMemo(
     () => resolveActiveProduct(ALL_PRODUCTS, selection.activeProductId),
@@ -190,14 +285,33 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     [kickPendulum, prefersReduced]
   );
 
-  // Subtle entrance swing when first mounted
+  // Subscribe to persistent decoded-image cache and kick off tiered preloading
   useEffect(() => {
-    if (prefersReduced) return;
+    const sync = () => {
+      setImageStates(getImageSnapshotMap(ALL_WARDROBE_URLS));
+    };
+    const unsubscribe = subscribeImageCache(sync);
+    startWardrobePreload(ALL_PRODUCTS, activeProductIdRef.current, viewSide);
+    sync();
+    return unsubscribe;
+    // Intentionally run once on mount; selection updates promote priorities separately.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Promote active garment's current face, opposite face, and neighbors immediately on change
+  useEffect(() => {
+    prioritizeWardrobeSelection(ALL_PRODUCTS, activeProduct.id, viewSide);
+  }, [activeProduct.id, viewSide]);
+
+  // Subtle entrance swing right when the decoded wardrobe garments are revealed
+  useEffect(() => {
+    if (!initialReady || entranceSwungRef.current || prefersReduced) return;
+    entranceSwungRef.current = true;
     ALL_PRODUCTS.forEach((_, idx) => {
       anglesRef.current[idx].velocity = (idx % 2 === 0 ? 1 : -1) * (9 + idx * 1.2);
     });
     kickPendulum();
-  }, [kickPendulum, prefersReduced]);
+  }, [initialReady, kickPendulum, prefersReduced]);
 
   const markSlideTransition = useCallback((anchorX?: number, anchorY?: number) => {
     suppressHoverUntilRef.current = performance.now() + SLIDE_HOVER_GUARD_MS;
@@ -509,140 +623,161 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
             />
           </div>
 
-          {/* Hanging Garments */}
-          {ALL_PRODUCTS.map((product, idx) => {
-            const pos = layout.items[idx] ?? { centerX: 0, zIndex: 10, isFront: false };
-            const isFront = pos.isFront;
-            const isSelected = product.id === activeProduct.id;
-            const imgs = product.wardrobeImages;
-
-            return (
-              <button
-                key={product.id}
-                type="button"
-                role="listitem"
-                aria-label={
-                  isSelected
-                    ? `Open ${product.name} product page`
-                    : `Select ${product.name}`
-                }
-                aria-pressed={isSelected}
-                onPointerEnter={(e) => handleGarmentPointerEnter(e, product.id)}
-                onFocus={() => {
-                  if (lastInputWasKeyboardRef.current) {
-                    selectGarmentById(product.id);
-                  }
-                }}
-                onClick={() => handleGarmentClick(product)}
+          {/* Subtle neutral rail shimmer while initial visible garments finish decoding */}
+          {!initialReady && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none z-[1] flex items-start justify-center"
+            >
+              <div
                 style={{
-                  width: `${frontWidth}px`,
-                  height: `${garmentHeight}px`,
-                  top: `${railTop}px`,
-                  transform: `translate3d(${(pos.centerX - frontWidth / 2).toFixed(1)}px, ${
-                    isFront ? '6px' : '0px'
-                  }, 0) scale(${isFront ? 1.09 : 0.91})`,
-                  zIndex: pos.zIndex,
-                  opacity: isFront ? 1 : 0.88,
-                  transition:
-                    'transform 520ms cubic-bezier(0.65, 0, 0.35, 1), opacity 320ms ease',
+                  top: `${railTop + railBarOffset + 10}px`,
+                  height: `${Math.round(garmentHeight * 0.88)}px`,
+                  width: `${Math.max(frontWidth + sideWidth * 2, Math.round(layout.railWidth * 0.72))}px`,
                 }}
-                className="absolute left-0 origin-top focus-visible:outline-2 focus-visible:outline-[#173D32] cursor-pointer"
-              >
-                {/* Pendulum Swinging Container */}
-                <div
-                  ref={(el) => {
-                    swingRefs.current[idx] = el;
+                className="relative rounded-[18px] bg-gradient-to-b from-[#D7D4CB]/38 via-[#D7D4CB]/18 to-transparent"
+              />
+            </div>
+          )}
+
+          {/* Hanging Garments (revealed smoothly once initial visible set is fully decoded) */}
+          <div
+            data-wardrobe-ready={initialReady ? 'true' : 'false'}
+            className={`absolute inset-0 z-[10] transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              initialReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+          >
+            {ALL_PRODUCTS.map((product, idx) => {
+              const pos = layout.items[idx] ?? { centerX: 0, zIndex: 10, isFront: false };
+              const isFront = pos.isFront;
+              const isSelected = product.id === activeProduct.id;
+              const imgs = product.wardrobeImages;
+              const sideEntry = imgs?.side ? imageStates[imgs.side] : undefined;
+              const frontEntry = imgs?.front ? imageStates[imgs.front] : undefined;
+              const backEntry = imgs?.back ? imageStates[imgs.back] : undefined;
+
+              return (
+                <button
+                  key={product.id}
+                  type="button"
+                  role="listitem"
+                  aria-label={
+                    isSelected
+                      ? `Open ${product.name} product page`
+                      : `Select ${product.name}`
+                  }
+                  aria-pressed={isSelected}
+                  onPointerEnter={(e) => handleGarmentPointerEnter(e, product.id)}
+                  onFocus={() => {
+                    if (lastInputWasKeyboardRef.current) {
+                      selectGarmentById(product.id);
+                    }
                   }}
-                  style={{ transformOrigin: '50% 2%', perspective: '1200px' }}
-                  className="relative w-full h-full will-change-transform"
+                  onClick={() => handleGarmentClick(product)}
+                  style={{
+                    width: `${frontWidth}px`,
+                    height: `${garmentHeight}px`,
+                    top: `${railTop}px`,
+                    transform: `translate3d(${(pos.centerX - frontWidth / 2).toFixed(1)}px, ${
+                      isFront ? '6px' : '0px'
+                    }, 0) scale(${isFront ? 1.09 : 0.91})`,
+                    zIndex: pos.zIndex,
+                    opacity: isFront ? 1 : 0.88,
+                    transition:
+                      'transform 520ms cubic-bezier(0.65, 0, 0.35, 1), opacity 320ms ease',
+                  }}
+                  className="absolute left-0 origin-top focus-visible:outline-2 focus-visible:outline-[#173D32] cursor-pointer"
                 >
-                  {/* Side-Profile Resting Face */}
+                  {/* Pendulum Swinging Container */}
                   <div
-                    style={{
-                      width: `${Math.round(sideWidth * 1.18)}px`,
-                      marginLeft: `${-Math.round(sideWidth * 1.18) / 2}px`,
-                      backfaceVisibility: 'hidden',
-                      transform: isFront ? 'rotateY(90deg)' : 'rotateY(0deg)',
-                      opacity: isFront ? 0 : 1,
-                      transition: isFront
-                        ? 'transform 240ms cubic-bezier(0.4, 0, 1, 1), opacity 180ms linear 40ms'
-                        : 'transform 320ms cubic-bezier(0.3, 0, 0.6, 1) 200ms, opacity 200ms linear 220ms',
+                    ref={(el) => {
+                      swingRefs.current[idx] = el;
                     }}
-                    className="absolute top-0 left-1/2 h-full"
+                    style={{ transformOrigin: '50% 2%', perspective: '1200px' }}
+                    className="relative w-full h-full will-change-transform"
                   >
-                    {imgs?.side ? (
-                      <img
-                        src={imgs.side}
+                    {/* Side-Profile Resting Face */}
+                    <div
+                      style={{
+                        width: `${Math.round(sideWidth * 1.18)}px`,
+                        marginLeft: `${-Math.round(sideWidth * 1.18) / 2}px`,
+                        backfaceVisibility: 'hidden',
+                        transform: isFront ? 'rotateY(90deg)' : 'rotateY(0deg)',
+                        opacity: isFront ? 0 : 1,
+                        transition: isFront
+                          ? 'transform 240ms cubic-bezier(0.4, 0, 1, 1), opacity 180ms linear 40ms'
+                          : 'transform 320ms cubic-bezier(0.3, 0, 0.6, 1) 200ms, opacity 200ms linear 220ms',
+                      }}
+                      className="absolute top-0 left-1/2 h-full"
+                    >
+                      <WardrobeGarmentFace
+                        url={imgs?.side}
+                        entry={sideEntry}
                         alt={`${product.name} hanging side view`}
-                        draggable={false}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain object-top drop-shadow-[5px_12px_10px_rgba(10,27,22,0.18)] pointer-events-none"
+                        product={product}
+                        face="side"
+                        isPriority={!isFront}
+                        dropShadowClass="drop-shadow-[5px_12px_10px_rgba(10,27,22,0.18)]"
                       />
-                    ) : (
-                      <HangingGarmentSvg product={product} face="side" />
-                    )}
-                  </div>
+                    </div>
 
-                  {/* Front / Back Active Face with true two-sided 3D flip */}
-                  <div
-                    style={{
-                      transformStyle: 'preserve-3d',
-                      transform: isFront
-                        ? `rotateY(${viewSide === 'back' && isSelected ? 180 : 0}deg)`
-                        : 'rotateY(-90deg)',
-                      opacity: isFront ? 1 : 0,
-                      transition: isFront
-                        ? 'transform 460ms cubic-bezier(0.22, 0.8, 0.3, 1) 80ms, opacity 200ms linear 100ms'
-                        : 'transform 240ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms linear',
-                    }}
-                    className="absolute inset-0"
-                  >
-                    {/* Front Face (0 deg) */}
+                    {/* Front / Back Active Face with true two-sided 3D flip */}
                     <div
                       style={{
-                        backfaceVisibility: 'hidden',
-                        transform: 'rotateY(0deg)',
+                        transformStyle: 'preserve-3d',
+                        transform: isFront
+                          ? `rotateY(${viewSide === 'back' && isSelected ? 180 : 0}deg)`
+                          : 'rotateY(-90deg)',
+                        opacity: isFront ? 1 : 0,
+                        transition: isFront
+                          ? 'transform 460ms cubic-bezier(0.22, 0.8, 0.3, 1) 80ms, opacity 200ms linear 100ms'
+                          : 'transform 240ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms linear',
                       }}
                       className="absolute inset-0"
                     >
-                      {imgs?.front ? (
-                        <img
-                          src={imgs.front}
+                      {/* Front Face (0 deg) */}
+                      <div
+                        style={{
+                          backfaceVisibility: 'hidden',
+                          transform: 'rotateY(0deg)',
+                        }}
+                        className="absolute inset-0"
+                      >
+                        <WardrobeGarmentFace
+                          url={imgs?.front}
+                          entry={frontEntry}
                           alt={`${product.name} front`}
-                          draggable={false}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain object-top drop-shadow-[8px_18px_14px_rgba(10,27,22,0.22)] pointer-events-none"
+                          product={product}
+                          face="front"
+                          isPriority={isFront && viewSide === 'front'}
+                          dropShadowClass="drop-shadow-[8px_18px_14px_rgba(10,27,22,0.22)]"
                         />
-                      ) : (
-                        <HangingGarmentSvg product={product} face="front" />
-                      )}
-                    </div>
+                      </div>
 
-                    {/* Back Face (180 deg) */}
-                    <div
-                      style={{
-                        backfaceVisibility: 'hidden',
-                        transform: 'rotateY(180deg)',
-                      }}
-                      className="absolute inset-0"
-                    >
-                      {imgs?.back ? (
-                        <img
-                          src={imgs.back}
+                      {/* Back Face (180 deg) */}
+                      <div
+                        style={{
+                          backfaceVisibility: 'hidden',
+                          transform: 'rotateY(180deg)',
+                        }}
+                        className="absolute inset-0"
+                      >
+                        <WardrobeGarmentFace
+                          url={imgs?.back}
+                          entry={backEntry}
                           alt={`${product.name} back`}
-                          draggable={false}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain object-top drop-shadow-[8px_18px_14px_rgba(10,27,22,0.22)] pointer-events-none"
+                          product={product}
+                          face="back"
+                          isPriority={isFront && viewSide === 'back'}
+                          dropShadowClass="drop-shadow-[8px_18px_14px_rgba(10,27,22,0.22)]"
                         />
-                      ) : (
-                        <HangingGarmentSvg product={product} face="back" />
-                      )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

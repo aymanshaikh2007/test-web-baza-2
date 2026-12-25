@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CAMPAIGN_ASSETS } from '../data/products';
 import { AppRoute } from './MegaMenu';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const HERO_IMAGE = '/assets/aistudio/4R9A7148_40a2662b.JPG';
 
 interface HeroProps {
   onNavigate: (route: AppRoute) => void;
@@ -12,7 +13,8 @@ interface HeroProps {
 
 export function Hero({ onNavigate }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
+  const imageWrapRef = useRef<HTMLDivElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -20,41 +22,54 @@ export function Hero({ onNavigate }: HeroProps) {
       typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !sectionRef.current || !imageRef.current) return;
+    if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Subtle scroll parallax on the full-screen hero photograph
-      gsap.fromTo(
-        imageRef.current,
-        { yPercent: -5, scale: 1.08 },
-        {
-          yPercent: 5,
-          scale: 1.02,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
+      if (imageWrapRef.current) {
+        gsap.fromTo(
+          imageWrapRef.current,
+          { scale: 1.03, opacity: 0.9 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 1.25,
+            ease: 'power3.out',
+            clearProps: 'opacity',
+          }
+        );
+      }
 
-      // Smooth editorial entrance animation for headline and CTAs
+      if (parallaxRef.current) {
+        gsap.fromTo(
+          parallaxRef.current,
+          { yPercent: -2 },
+          {
+            yPercent: 2.5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
+
       if (contentRef.current) {
         gsap.fromTo(
           contentRef.current.children,
-          { y: 24, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
             duration: 0.9,
             stagger: 0.1,
             ease: 'power3.out',
-            immediateRender: false,
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 72%',
+              start: 'top 80%',
               once: true,
             },
           }
@@ -68,54 +83,84 @@ export function Hero({ onNavigate }: HeroProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen flex items-end bg-[#0A1B16] overflow-hidden border-b border-[#0F2820]"
-      aria-label="BAZA VERO Cinematic Brand Introduction"
+      aria-label="BAZA VERO Luxury Menswear Campaign Hero"
+      className="relative w-full min-h-[100svh] lg:h-screen lg:min-h-[680px] lg:max-h-[1080px] bg-[#F4F2EE] text-[#173D32] overflow-hidden border-b border-[#D7D4CB]"
     >
-      <img
-        ref={imageRef}
-        src={CAMPAIGN_ASSETS.hero}
-        alt="Composed Indian man wearing understated modern formalwear against bone plaster walls and deep forest steel framing"
-        referrerPolicy="no-referrer"
-        className="absolute inset-0 w-full h-[112%] -top-[6%] object-cover object-center will-change-transform"
+      {/* Subtle architectural warm bone wash matching the original studio ground */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(90% 85% at 72% 46%, #F3F3EE 0%, #F4F2EE 58%, #EAE6DD 100%)',
+        }}
       />
 
-      {/* Measured architectural contrast scrim for crisp Bone typography */}
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-[#0A1B16]/90 via-[#0A1B16]/40 to-[#0A1B16]/25"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0A1B16]/65 via-[#0A1B16]/20 to-transparent"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 pb-16 sm:pb-20 md:pb-24 pt-32">
-        <div ref={contentRef} className="max-w-2xl">
-          <p className="text-xs tracking-[0.28em] uppercase text-[#CEB2A3] mb-4">
-            BAZA VERO · INDIA · ESTD 2026
+      {/* Full-width Hero Layout: Typography Left, Full Original Model Portrait Right */}
+      <div className="relative z-10 w-full h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col lg:grid lg:grid-cols-12 items-center gap-8 lg:gap-10 pt-16 sm:pt-20 lg:pt-0">
+        {/* Left: Editorial Campaign Typography */}
+        <div
+          ref={contentRef}
+          className="w-full lg:col-span-6 xl:col-span-5 flex flex-col justify-center items-start text-left lg:py-16 z-20"
+        >
+          <p className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#A5634B] mb-4">
+            BAZA VERO — THE ART OF PRESENCE
           </p>
-          <h1 className="font-display text-6xl sm:text-7xl lg:text-[6.25rem] tracking-[0.06em] leading-[0.92] text-[#EAE6DD]">
-            MAN MODE ON.
+
+          <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem] tracking-[0.06em] leading-[0.92] text-[#173D32]">
+            BEYOND THE
+            <br />
+            ORDINARY.
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-[#F4F2EE]/90 leading-relaxed max-w-xl">
-            Dress for the work, the decisions and everything ahead. Your wardrobe. Your presence.
+
+          <p className="mt-5 text-sm sm:text-base md:text-[17px] text-[#252729]/85 leading-relaxed max-w-md">
+            A statement of individuality. Defined by confidence, crafted with intention.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-8 sm:mt-10">
             <button
               type="button"
               onClick={() => onNavigate({ page: 'collections', filter: 'all' })}
-              className="px-7 py-3.5 rounded-[18px] bg-[#EAE6DD] text-[#173D32] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#FEFEFE] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-[18px] bg-[#173D32] text-[#EAE6DD] text-xs tracking-[0.24em] uppercase font-medium hover:bg-[#0F2820] transition-colors duration-300 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A5634B]"
             >
-              SHOP NOW
+              <span>EXPLORE THE COLLECTION</span>
+              <span
+                aria-hidden="true"
+                className="inline-block text-sm leading-none transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'about' })}
-              className="px-7 py-3.5 rounded-[18px] border border-[#EAE6DD]/65 text-[#EAE6DD] text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#173D32] hover:border-[#EAE6DD] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          </div>
+        </div>
+
+        {/* Right: Original Full-Length Model Photograph (4R9A7148) preserved untouched */}
+        <div className="w-full lg:col-span-6 xl:col-span-7 flex items-end justify-center lg:justify-end self-stretch min-h-[420px] sm:min-h-[540px] lg:min-h-0">
+          <div
+            ref={parallaxRef}
+            className="relative w-full max-w-[440px] sm:max-w-[500px] lg:max-w-none lg:h-full aspect-[3/4] lg:aspect-auto flex items-end justify-center lg:justify-end will-change-transform"
+          >
+            <div
+              ref={imageWrapRef}
+              className="relative w-full h-full flex items-end justify-center lg:justify-end will-change-transform"
             >
-              DISCOVER BAZA VERO
-            </button>
+              <img
+                src={HERO_IMAGE}
+                alt="BAZA VERO model wearing a dark plum shirt, cream trousers, white sweater draped over his shoulders, sunglasses, and black leather boots"
+                width={3000}
+                height={4000}
+                referrerPolicy="no-referrer"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="w-full h-full object-contain object-bottom select-none"
+              />
+              {/* Soft Bone-Light edge feather strictly on outer studio background margin */}
+              <div
+                aria-hidden="true"
+                className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#F4F2EE] via-[#F4F2EE]/40 to-transparent"
+              />
+            </div>
           </div>
         </div>
       </div>

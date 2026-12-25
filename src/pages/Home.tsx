@@ -2,7 +2,6 @@ import React from 'react';
 import { InteractiveWardrobe } from '../components/InteractiveWardrobe';
 import { WardrobeTransitionCta } from '../components/WardrobeTransitionCta';
 import { Hero } from '../components/Hero';
-import { BrandIntroduction } from '../components/BrandIntroduction';
 import { ShopByCollection } from '../components/ShopByCollection';
 import { FeaturedCollection } from '../components/FeaturedCollection';
 import { PairSection } from '../components/PairSection';
@@ -10,9 +9,9 @@ import {
   BrandStory,
   EditorialCampaign,
   ProductDetailHighlights,
-  SpheresSection,
 } from '../components/EditorialSection';
 import { Newsletter } from '../components/Newsletter';
+import { FaqSection } from '../components/FaqSection';
 import { AppRoute } from '../components/MegaMenu';
 
 interface HomeProps {
@@ -31,9 +30,6 @@ export function Home({ onNavigate }: HomeProps) {
       {/* PAGE 2: CINEMATIC HERO */}
       <Hero onNavigate={onNavigate} />
 
-      {/* PAGE 3: BRAND INTRODUCTION */}
-      <BrandIntroduction onNavigate={onNavigate} />
-
       {/* PAGE 4: SHOP BY COLLECTION */}
       <ShopByCollection onNavigate={onNavigate} />
 
@@ -43,9 +39,9 @@ export function Home({ onNavigate }: HomeProps) {
       {/* REMAINING WEBSITE SECTIONS */}
       <PairSection onNavigate={onNavigate} />
       <EditorialCampaign />
-      <SpheresSection />
       <ProductDetailHighlights />
       <BrandStory onNavigate={onNavigate} />
+      <FaqSection />
       <Newsletter />
     </main>
   );

@@ -12,32 +12,59 @@ interface EditorialSectionProps {
   onNavigate: (route: AppRoute) => void;
 }
 
+const EDITORIAL_PHOTO_2 = '/assets/aistudio/4R9A6995_e91b3215.JPG';
+
 export function EditorialCampaign() {
   const sectionRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLImageElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !sectionRef.current || !bgRef.current) return;
+    if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        bgRef.current,
-        { yPercent: -6 },
-        {
-          yPercent: 6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
+      if (mediaRef.current) {
+        gsap.fromTo(
+          mediaRef.current,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.0,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 78%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (copyRef.current) {
+        gsap.fromTo(
+          copyRef.current.children,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 76%',
+              once: true,
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -46,31 +73,43 @@ export function EditorialCampaign() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-[76vh] bg-[#0F2820] text-[#EAE6DD] flex items-end overflow-hidden"
+      aria-label="BAZA VERO Editorial Story"
+      className="w-full bg-[#EAE6DD] text-[#173D32] py-20 md:py-28 border-b border-[#D7D4CB]"
     >
-      <img
-        ref={bgRef}
-        src={CAMPAIGN_ASSETS.editorialDirection}
-        alt="Indian man walking down a forest-green colonnade wearing understated formal shirt and pleated trousers"
-        referrerPolicy="no-referrer"
-        loading="lazy"
-        className="absolute inset-0 w-full h-[112%] -top-[6%] object-cover object-center"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-[#0A1B16]/90 via-[#0A1B16]/35 to-[#0A1B16]/30"
-        aria-hidden="true"
-      />
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          {/* Original Editorial Photograph (4R9A6995) preserved untouched */}
+          <div ref={mediaRef} className="lg:col-span-7">
+            <div className="group relative w-full max-w-[680px] mx-auto lg:mx-0 aspect-[3/4] rounded-[18px] overflow-hidden bg-[#F4F2EE] border border-[#D7D4CB]">
+              <img
+                src={EDITORIAL_PHOTO_2}
+                alt="BAZA VERO model wearing a brown button-up shirt, beige pleated trousers, patterned scarf, dark sunglasses, black belt, black leather boots, and carrying a black leather bag"
+                width={3000}
+                height={4000}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+              />
+            </div>
+          </div>
 
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 py-16 md:py-24">
-        <p className="text-xs tracking-[0.26em] uppercase text-[#CEB2A3] mb-3">
-          05 · CAMPAIGN
-        </p>
-        <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl tracking-[0.05em] leading-[0.95] text-[#EAE6DD] max-w-2xl">
-          MAN WITH DIRECTION.
-        </h2>
-        <p className="mt-5 text-base sm:text-lg text-[#F4F2EE]/90 leading-relaxed max-w-xl">
-          Every step has somewhere to go. Dress for the work, the decisions and everything ahead.
-        </p>
+          {/* Minimal Warm Earthy Editorial Copy */}
+          <div ref={copyRef} className="lg:col-span-5 flex flex-col items-start">
+            <p className="text-xs tracking-[0.28em] uppercase text-[#A5634B] mb-4">
+              05 · EDITORIAL
+            </p>
+            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl tracking-[0.05em] leading-[0.94] text-[#173D32]">
+              THE ART
+              <br />
+              OF DETAIL.
+            </h2>
+            <div className="w-14 h-px bg-[#A5634B]/55 my-7" aria-hidden="true" />
+            <p className="text-base sm:text-lg text-[#252729]/85 leading-relaxed max-w-md">
+              Every element matters. Every detail has a purpose.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

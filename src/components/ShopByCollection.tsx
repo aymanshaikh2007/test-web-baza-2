@@ -1,14 +1,18 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { COLLECTIONS } from '../data/collections';
 import { SHIRT_PRODUCTS, TROUSER_PRODUCTS } from '../data/products';
 import { GarmentPlate } from './GarmentPlate';
 import { AppRoute } from './MegaMenu';
+
+const CAMPAIGN_PHOTO_1 = '/assets/aistudio/4R9A7074_9d3b35b7.JPG';
 
 interface ShopByCollectionProps {
   onNavigate: (route: AppRoute) => void;
 }
 
 export function ShopByCollection({ onNavigate }: ShopByCollectionProps) {
+  const prefersReduced = useReducedMotion();
   const collectionRoute = (slug: string): AppRoute => {
     if (slug === 'shirts') return { page: 'shirts' };
     if (slug === 'trousers') return { page: 'trousers' };
@@ -112,6 +116,45 @@ export function ShopByCollection({ onNavigate }: ShopByCollectionProps) {
             );
           })}
         </div>
+
+        {/* Campaign Showcase — Original Photo 1 (4R9A7074) preserved untouched */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+          whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-16 md:mt-24 pt-14 md:pt-20 border-t border-[#D7D4CB] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
+        >
+          <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col items-start">
+            <p className="text-xs tracking-[0.28em] uppercase text-[#A5634B] mb-4">
+              CAMPAIGN · RELEASE 01
+            </p>
+            <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-[0.05em] leading-[0.95] text-[#173D32]">
+              DEFINED BY
+              <br />
+              PRESENCE.
+            </h3>
+            <div className="w-14 h-px bg-[#A5634B]/55 my-6" aria-hidden="true" />
+            <p className="text-base sm:text-lg text-[#252729]/85 leading-relaxed max-w-md">
+              Confidence is not worn. It is carried.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 order-1 lg:order-2 flex justify-center lg:justify-end">
+            <div className="group relative w-full max-w-[640px] aspect-[3/4] rounded-[18px] overflow-hidden bg-[#EAE6DD] border border-[#D7D4CB]">
+              <img
+                src={CAMPAIGN_PHOTO_1}
+                alt="BAZA VERO model seated on a wooden chair wearing a burgundy button-up shirt, black trousers, black leather loafers, sunglasses, pendant necklace, and silver watch"
+                width={3000}
+                height={4000}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+              />
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
