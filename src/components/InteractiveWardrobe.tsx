@@ -559,7 +559,7 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
     <section
       aria-label="BAZA VERO Interactive Wardrobe Showroom"
       onKeyDown={handleKeyDown}
-      className="relative isolate z-0 w-full pt-[96px] md:pt-[104px] min-h-screen lg:h-screen lg:min-h-[680px] lg:max-h-[1040px] flex flex-col justify-between overflow-hidden select-none text-[#173D32] border-b border-[#D7D4CB]"
+      className="relative isolate z-0 w-full pt-[96px] md:pt-[104px] min-h-screen lg:min-h-[min(100dvh,1040px)] flex flex-col justify-between overflow-x-clip select-none text-[#173D32] border-b border-[#D7D4CB]"
       style={{
         background:
           'radial-gradient(110% 88% at 50% 42%, #F4F2EE 0%, #EAE6DD 62%, #DDD8CD 100%)',
@@ -576,12 +576,12 @@ export function InteractiveWardrobe({ onNavigate }: InteractiveWardrobeProps) {
       </div>
 
       {/* Horizontal Clothing Rail Stage (Drag, Swipe, Wheel, or Click) */}
-      <div className="relative w-full max-w-[1440px] mx-auto flex-1 min-h-[300px] sm:min-h-[380px] flex items-center">
+      <div className="relative w-full max-w-[1440px] mx-auto flex-1 min-h-[300px] sm:min-h-[380px] flex flex-col">
         <div
           ref={railAreaRef}
           onPointerDown={handleRailPointerDown}
           onPointerMove={handleRailPointerMove}
-          className="relative w-full h-full flex items-center overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing"
+          className="relative w-full flex-1 min-h-[300px] sm:min-h-[380px] flex items-center overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing"
           role="list"
           aria-label="Hanging Baza Vero garments"
         >

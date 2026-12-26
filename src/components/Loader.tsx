@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
-const EAGLE_LOGO_SRC = '/assets/aistudio/Dark-Favicon_a7171e66.png';
+const EAGLE_LOGO_SRC = '/assets/aistudio/Dark-Favicon-transparent_acb6921e.png';
 const TAGLINE = 'MAN MODE ON.';
 const TAGLINE_CHARS = Array.from(TAGLINE);
 
@@ -87,7 +87,7 @@ export function Loader() {
       // 1. Pure black opening hold (0.00s -> 0.45s)
       tl.to({}, { duration: 0.45 });
 
-      // 2. Smooth black -> Forest Green (#173D32) transition (0.45s -> 1.40s)
+      // 2. Smooth black -> Forest Night (#0A1B16) transition (0.45s -> 1.40s)
       tl.to(
         forestBgRef.current,
         {
@@ -108,8 +108,8 @@ export function Loader() {
           },
           0.55
         )
-        // Match root canvas background to #173D32 once Forest layer is opaque so exit never flashes black
-        .set(rootRef.current, { backgroundColor: '#173D32' }, 1.42);
+        // Match root canvas background to #0A1B16 once Forest Night layer is opaque so exit never flashes black
+        .set(rootRef.current, { backgroundColor: '#0A1B16' }, 1.42);
 
       // 4. Recognition hold (1.70s -> 2.45s)
       // 5. Slow, continuous monumental camera zoom into eagle emblem (2.45s -> 5.45s = 3.0s)
@@ -123,7 +123,7 @@ export function Loader() {
         2.45
       );
 
-      // 6. Natural dissolve: gradually fade the enlarged eagle straight into #173D32 (3.95s -> 5.35s)
+      // 6. Natural dissolve: gradually fade the enlarged eagle straight into #0A1B16 (3.95s -> 5.35s)
       tl.to(
         logoZoomRef.current,
         {
@@ -185,14 +185,14 @@ export function Loader() {
       aria-label="BAZA VERO — Man Mode On"
       className="fixed inset-0 z-[100] bg-[#000000] overflow-hidden select-none"
     >
-      {/* Persistent Forest Green (#173D32) canvas matching uploaded eagle logo background identically */}
+      {/* Persistent Forest Night (#0A1B16) canvas */}
       <div
         ref={forestBgRef}
         aria-hidden="true"
-        className="absolute inset-0 bg-[#173D32]"
+        className="absolute inset-0 bg-[#0A1B16]"
       />
 
-      {/* Centered Eagle Emblem Stage (dissolves directly into #173D32 at zoom peak) */}
+      {/* Centered Eagle Emblem Stage (dissolves directly into #0A1B16 at zoom peak) */}
       <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-6">
         <div
           ref={logoZoomRef}
@@ -226,7 +226,7 @@ export function Loader() {
                 charRefs.current[idx] = el;
               }}
               aria-hidden="true"
-              className="inline-block will-change-transform"
+              className={`inline-block will-change-transform${char === '.' ? ' text-[#252729]' : ''}`}
             >
               {char === ' ' ? '\u00A0' : char}
             </span>

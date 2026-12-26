@@ -5,7 +5,7 @@ import { AppRoute } from './MegaMenu';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HERO_IMAGE = '/assets/aistudio/4R9A7148_40a2662b.JPG';
+const HERO_IMAGE = '/assets/aistudio/4R9A7124_25d2dedf.JPG';
 
 interface HeroProps {
   onNavigate: (route: AppRoute) => void;
@@ -134,7 +134,7 @@ export function Hero({ onNavigate }: HeroProps) {
           </div>
         </div>
 
-        {/* Right: Original Full-Length Model Photograph (4R9A7148) preserved untouched */}
+        {/* Right: Original Full-Length Model Photograph (4R9A7124) preserved untouched */}
         <div className="w-full lg:col-span-6 xl:col-span-7 flex items-end justify-center lg:justify-end self-stretch min-h-[420px] sm:min-h-[540px] lg:min-h-0">
           <div
             ref={parallaxRef}
@@ -146,7 +146,7 @@ export function Hero({ onNavigate }: HeroProps) {
             >
               <img
                 src={HERO_IMAGE}
-                alt="BAZA VERO model wearing a dark plum shirt, cream trousers, white sweater draped over his shoulders, sunglasses, and black leather boots"
+                alt="BAZA VERO model wearing a dark forest green button-up shirt, patterned neck scarf, black trousers, black leather loafers, sunglasses, and silver watch"
                 width={3000}
                 height={4000}
                 referrerPolicy="no-referrer"

@@ -4,6 +4,7 @@ interface BazaVeroLogoProps {
   variant?: 'primary' | 'reverse' | 'mark';
   size?: 'sm' | 'md' | 'lg';
   showEstd?: boolean;
+  wordmarkOnly?: boolean;
   className?: string;
 }
 
@@ -43,6 +44,7 @@ export function PacificBazaMark({
 export function BazaVeroLogo({
   variant = 'primary',
   size = 'md',
+  wordmarkOnly = false,
   className = '',
 }: BazaVeroLogoProps) {
   const color = variant === 'reverse' ? '#EAE6DD' : '#173D32';
@@ -50,6 +52,32 @@ export function BazaVeroLogo({
   if (variant === 'mark') {
     const markSize = size === 'lg' ? 'w-11 h-12' : size === 'sm' ? 'w-5 h-6' : 'w-7 h-8';
     return <PacificBazaMark color={color} className={`${markSize} ${className}`} />;
+  }
+
+  // Wordmark-only crop around BAZA VERO / ESTD 2026 (x: 725..1812, y: 877..1169 inside 2048x2048 PNG)
+  // Leaves eagle emblem (x <= 609) completely excluded with 12px transparent margin around text.
+  if (wordmarkOnly) {
+    const wordmarkSizeClasses =
+      size === 'lg'
+        ? 'h-[52px] aspect-[1088/293]'
+        : size === 'sm'
+        ? 'h-[34px] aspect-[1088/293]'
+        : 'h-[38px] lg:h-[46px] aspect-[1088/293]';
+
+    return (
+      <span
+        className={`relative inline-block overflow-hidden select-none whitespace-nowrap shrink-0 align-middle ${wordmarkSizeClasses} ${className}`}
+      >
+        <img
+          src="/assets/aistudio/Light-2-transparent_601f7db1.png"
+          alt="BAZA VERO — ESTD 2026"
+          draggable={false}
+          className={`absolute max-w-none w-[188.24%] h-[698.98%] -left-[66.64%] -top-[299.32%] pointer-events-none ${
+            variant === 'reverse' ? 'brightness-0 invert opacity-90' : ''
+          }`}
+        />
+      </span>
+    );
   }
 
   // Exact aspect ratio (1560 x 617) framed around the opaque artwork inside the 2048x2048 PNG

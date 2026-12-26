@@ -92,6 +92,7 @@ export function Navbar({ currentRoute, scrolled, onNavigate }: NavbarProps) {
                   variant={isHomeHeroTop ? 'reverse' : 'primary'}
                   size="sm"
                   showEstd={true}
+                  wordmarkOnly={true}
                 />
               </span>
               <span className="hidden md:inline-flex">
@@ -99,6 +100,7 @@ export function Navbar({ currentRoute, scrolled, onNavigate }: NavbarProps) {
                   variant={isHomeHeroTop ? 'reverse' : 'primary'}
                   size="md"
                   showEstd={true}
+                  wordmarkOnly={true}
                 />
               </span>
             </button>
