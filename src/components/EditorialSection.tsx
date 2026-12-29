@@ -73,13 +73,13 @@ export function EditorialCampaign() {
     <section
       ref={sectionRef}
       aria-label="BAZA VERO Editorial Story"
-      className="w-full bg-[#EAE6DD] text-[#173D32] py-20 md:py-28 border-b border-[#D7D4CB]"
+      className="w-full bg-[#A5634B] text-[#FEFEFE] py-20 md:py-28 border-b border-[#0A1B16]/15"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Original Editorial Photograph (4R9A6995) preserved untouched */}
           <div ref={mediaRef} className="lg:col-span-7">
-            <div className="group relative w-full max-w-[680px] mx-auto lg:mx-0 aspect-[3/4] rounded-[18px] overflow-hidden bg-[#F4F2EE] border border-[#D7D4CB]">
+            <div className="group relative w-full max-w-[680px] mx-auto lg:mx-0 aspect-[3/4] rounded-[18px] overflow-hidden bg-[#F4F2EE] border border-[#FEFEFE]/25">
               <img
                 src={EDITORIAL_PHOTO_2}
                 alt="BAZA VERO model wearing a brown button-up shirt, beige pleated trousers, patterned scarf, dark sunglasses, black belt, black leather boots, and carrying a black leather bag"
@@ -95,16 +95,16 @@ export function EditorialCampaign() {
 
           {/* Minimal Warm Earthy Editorial Copy */}
           <div ref={copyRef} className="lg:col-span-5 flex flex-col items-start">
-            <p className="text-xs tracking-[0.28em] uppercase text-[#A5634B] mb-4">
+            <p className="text-xs tracking-[0.28em] uppercase text-[#FEFEFE]/90 font-medium mb-4">
               05 · EDITORIAL
             </p>
-            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl tracking-[0.05em] leading-[0.94] text-[#173D32]">
+            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl tracking-[0.05em] leading-[0.94] text-[#FEFEFE]">
               THE ART
               <br />
               OF DETAIL.
             </h2>
-            <div className="w-14 h-px bg-[#A5634B]/55 my-7" aria-hidden="true" />
-            <p className="text-base sm:text-lg text-[#252729]/85 leading-relaxed max-w-md">
+            <div className="w-14 h-px bg-[#FEFEFE]/60 my-7" aria-hidden="true" />
+            <p className="text-base sm:text-lg text-[#FEFEFE]/95 leading-relaxed max-w-md">
               Every element matters. Every detail has a purpose.
             </p>
           </div>

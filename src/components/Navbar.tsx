@@ -54,27 +54,10 @@ export function Navbar({ currentRoute, scrolled, onNavigate }: NavbarProps) {
             <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-xs tracking-[0.2em] uppercase font-medium">
               <button
                 type="button"
-                onMouseEnter={() => setActiveMega('collections')}
                 onClick={() => handleNavClick({ page: 'collections', filter: 'all' })}
                 className={`whitespace-nowrap shrink-0 py-2 border-b border-transparent hover:border-current transition-colors ${linkClass}`}
               >
-                Collections
-              </button>
-              <button
-                type="button"
-                onMouseEnter={() => setActiveMega('shirts')}
-                onClick={() => handleNavClick({ page: 'shirts' })}
-                className={`whitespace-nowrap shrink-0 py-2 border-b border-transparent hover:border-current transition-colors ${linkClass}`}
-              >
-                Shirts
-              </button>
-              <button
-                type="button"
-                onMouseEnter={() => setActiveMega('trousers')}
-                onClick={() => handleNavClick({ page: 'trousers' })}
-                className={`whitespace-nowrap shrink-0 py-2 border-b border-transparent hover:border-current transition-colors ${linkClass}`}
-              >
-                Trousers
+                STORE
               </button>
             </nav>
           </div>
@@ -85,9 +68,9 @@ export function Navbar({ currentRoute, scrolled, onNavigate }: NavbarProps) {
               type="button"
               onClick={() => handleNavClick({ page: 'home' })}
               aria-label="BAZA VERO Home"
-              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A5634B]"
+              className="inline-flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A5634B]"
             >
-              <span className="md:hidden">
+              <span className="inline-flex items-center md:hidden">
                 <BazaVeroLogo
                   variant={isHomeHeroTop ? 'reverse' : 'primary'}
                   size="sm"
@@ -107,7 +90,7 @@ export function Navbar({ currentRoute, scrolled, onNavigate }: NavbarProps) {
           </div>
 
           {/* Right Zone: Search, Account, Shopping Bag */}
-          <div className="flex items-center justify-end gap-3 sm:gap-5 text-xs tracking-[0.18em] uppercase font-medium">
+          <div className="flex items-center justify-end gap-3 sm:gap-5 font-sans text-xs tracking-[0.18em] uppercase font-medium">
             <button
               type="button"
               onClick={openSearch}
@@ -170,55 +153,13 @@ export function Navbar({ currentRoute, scrolled, onNavigate }: NavbarProps) {
               </button>
             </div>
 
-            <nav className="mt-8 space-y-5">
+            <nav aria-label="Mobile navigation" className="mt-8 space-y-5">
               <button
                 type="button"
                 onClick={() => handleNavClick({ page: 'collections', filter: 'all' })}
                 className="block w-full text-left font-display text-3xl tracking-[0.14em] py-1"
               >
-                COLLECTIONS
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick({ page: 'shirts' })}
-                className="block w-full text-left font-display text-3xl tracking-[0.14em] py-1"
-              >
-                SHIRTS
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick({ page: 'trousers' })}
-                className="block w-full text-left font-display text-3xl tracking-[0.14em] py-1"
-              >
-                TROUSERS
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick({ page: 'collections', filter: 'pair' })}
-                className="block w-full text-left font-display text-3xl tracking-[0.14em] py-1 text-[#CEB2A3]"
-              >
-                THE PAIR
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick({ page: 'about' })}
-                className="block w-full text-left font-display text-3xl tracking-[0.14em] py-1"
-              >
-                ABOUT BAZA VERO
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick({ page: 'contact' })}
-                className="block w-full text-left font-display text-3xl tracking-[0.14em] py-1"
-              >
-                CONTACT
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick({ page: 'account' })}
-                className="block w-full text-left font-display text-3xl tracking-[0.14em] py-1"
-              >
-                ACCOUNT
+                STORE
               </button>
             </nav>
 
@@ -250,7 +191,14 @@ export function Navbar({ currentRoute, scrolled, onNavigate }: NavbarProps) {
 
           <div className="pt-8 border-t border-[#173D32] flex items-center justify-between text-xs text-[#809288]">
             <span>MAN MODE ON</span>
-            <span>INDIA · ESTD 2026</span>
+            <button
+              type="button"
+              onClick={() => handleNavClick({ page: 'account' })}
+              className="inline-flex items-center gap-1.5 font-sans tracking-[0.18em] uppercase text-[#EAE6DD] hover:text-[#CEB2A3] transition-colors"
+            >
+              <User className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Account</span>
+            </button>
           </div>
         </div>
       )}

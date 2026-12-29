@@ -82,7 +82,7 @@ export const DEFAULT_TROUSER_SIZES: SizeEntry[] = [
   { label: '36', stock: null, available: true },
 ];
 
-const ALL_TROUSER_IDS = ['bv-trouser-pleated', 'bv-trouser-grey', 'bv-trouser-cream'];
+const ALL_TROUSER_IDS = ['bv-trouser-pleated', 'bv-trouser-grey', 'bv-trouser-cream', 'bv-trouser-wood'];
 
 export const SHIRT_PRODUCTS: Product[] = [
   {
@@ -325,7 +325,7 @@ export const TROUSER_PRODUCTS: Product[] = [
   {
     id: 'bv-trouser-pleated',
     slug: 'high-rise-pleated-trouser',
-    name: 'THE TROUSER',
+    name: 'CHARCOAL',
     subtitle: 'High-Rise Pleated Trouser',
     category: 'trouser',
     colourName: 'Forest Charcoal',
@@ -364,7 +364,7 @@ export const TROUSER_PRODUCTS: Product[] = [
   {
     id: 'bv-trouser-grey',
     slug: 'the-grey-trouser',
-    name: 'THE GREY TROUSER',
+    name: 'ASHES',
     subtitle: 'Formal Trousers',
     category: 'trouser',
     colourName: 'Grey',
@@ -403,7 +403,7 @@ export const TROUSER_PRODUCTS: Product[] = [
   {
     id: 'bv-trouser-cream',
     slug: 'the-cream-trouser',
-    name: 'THE CREAM TROUSER',
+    name: 'CLAY',
     subtitle: 'Formal Trousers',
     category: 'trouser',
     colourName: 'Cream',
@@ -437,6 +437,45 @@ export const TROUSER_PRODUCTS: Product[] = [
       '/assets/products/the-cream-trouser/front.png',
       '/assets/products/the-cream-trouser/back.png',
       '/assets/products/the-cream-trouser/side.png',
+    ],
+  },
+  {
+    id: 'bv-trouser-wood',
+    slug: 'wood',
+    name: 'WOOD',
+    subtitle: 'Formal Trousers',
+    category: 'trouser',
+    colourName: 'Wood',
+    colourHex: '#634D40',
+    colourSecondaryHex: '#4A3930',
+    priceInr: null,
+    pricePlaceholderLabel: 'Price Pending Confirmation',
+    shortDescription:
+      'Formal trousers in rich wood tone. Final product description pending confirmation.',
+    editorialNote:
+      'Designed as a grounded neutral formal trouser companion for the Baza Vero shirt collection. Additional editorial notes pending confirmation.',
+    fabricComposition: null,
+    careNote: 'Care instructions to be confirmed upon final garment tag release.',
+    sizes: DEFAULT_TROUSER_SIZES,
+    details: [
+      { label: 'Category', value: 'Formal Trousers' },
+      { label: 'Colour', value: 'Wood' },
+      { label: 'Fit & Pleats', value: 'Pending Catalogue Specification', isPlaceholder: true },
+      { label: 'Fabric', value: 'Pending Catalogue Specification', isPlaceholder: true },
+      { label: 'Sizing Matrix', value: 'Pending Final Confirmation', isPlaceholder: true },
+      { label: 'Origin', value: 'Designed in India' },
+    ],
+    pairCompatibleWith: SHIRT_PRODUCTS.map((s) => s.id),
+    studioPreviewNote: 'Original studio garment photography',
+    wardrobeImages: {
+      front: '/assets/aistudio/Brown-front_b2b38cca.png',
+      back: '/assets/aistudio/Brown-back_b7ef55c9.png',
+      side: '/assets/aistudio/Brown-side_de92fc0f.png',
+    },
+    realProductImages: [
+      '/assets/aistudio/Brown-front_b2b38cca.png',
+      '/assets/aistudio/Brown-back_b7ef55c9.png',
+      '/assets/aistudio/Brown-side_de92fc0f.png',
     ],
   },
 ];

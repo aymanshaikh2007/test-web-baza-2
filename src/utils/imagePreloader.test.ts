@@ -13,9 +13,9 @@ test('buildWardrobePreloadPlan prioritizes active front + resting sides first wi
   const plan = buildWardrobePreloadPlan(ALL_PRODUCTS, ALL_PRODUCTS[0].id, 'front');
   const allExpected = collectAllWardrobeUrls(ALL_PRODUCTS);
 
-  assert.equal(allExpected.length, 27);
-  // Active front + 8 resting side images = 9 critical visible images
-  assert.equal(plan.criticalVisible.length, 9);
+  assert.equal(allExpected.length, ALL_PRODUCTS.length * 3);
+  // Active front + remaining resting side images = ALL_PRODUCTS.length critical visible images
+  assert.equal(plan.criticalVisible.length, ALL_PRODUCTS.length);
   assert.equal(plan.criticalVisible[0], ALL_PRODUCTS[0].wardrobeImages?.front);
 
   for (let i = 1; i < ALL_PRODUCTS.length; i++) {

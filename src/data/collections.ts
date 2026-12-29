@@ -51,7 +51,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     subtitle: 'High-Rise Pleated Formal Trousers',
     description:
       'Designed to sit at the natural waist and balance the relaxed volume of every Baza Vero shirt.',
-    productIds: ['bv-trouser-pleated', 'bv-trouser-grey', 'bv-trouser-cream'],
+    productIds: ['bv-trouser-pleated', 'bv-trouser-grey', 'bv-trouser-cream', 'bv-trouser-wood'],
   },
   {
     id: 'release-01-pair',
@@ -70,6 +70,7 @@ export const COLLECTIONS: CollectionInfo[] = [
       'bv-trouser-pleated',
       'bv-trouser-grey',
       'bv-trouser-cream',
+      'bv-trouser-wood',
     ],
   },
 ];

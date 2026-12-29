@@ -2,7 +2,7 @@ import React from 'react';
 
 interface BazaVeroLogoProps {
   variant?: 'primary' | 'reverse' | 'mark';
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   showEstd?: boolean;
   wordmarkOnly?: boolean;
   className?: string;
@@ -54,15 +54,15 @@ export function BazaVeroLogo({
     return <PacificBazaMark color={color} className={`${markSize} ${className}`} />;
   }
 
-  // Wordmark-only crop around BAZA VERO / ESTD 2026 (x: 725..1812, y: 877..1169 inside 2048x2048 PNG)
-  // Leaves eagle emblem (x <= 609) completely excluded with 12px transparent margin around text.
+  // Wordmark-only crop strictly around BAZA VERO (x: 729..1808, y: 881..1044 inside 2048x2048 PNG)
+  // Excludes both eagle emblem (x <= 609) and ESTD 2026 (y >= 1107) with 8px transparent margin.
   if (wordmarkOnly) {
     const wordmarkSizeClasses =
       size === 'lg'
-        ? 'h-[52px] aspect-[1088/293]'
+        ? 'h-[36px] aspect-[1080/164]'
         : size === 'sm'
-        ? 'h-[34px] aspect-[1088/293]'
-        : 'h-[38px] lg:h-[46px] aspect-[1088/293]';
+        ? 'h-[24px] aspect-[1080/164]'
+        : 'h-[28px] lg:h-[32px] aspect-[1080/164]';
 
     return (
       <span
@@ -70,9 +70,9 @@ export function BazaVeroLogo({
       >
         <img
           src="/assets/aistudio/Light-2-transparent_601f7db1.png"
-          alt="BAZA VERO — ESTD 2026"
+          alt="BAZA VERO"
           draggable={false}
-          className={`absolute max-w-none w-[188.24%] h-[698.98%] -left-[66.64%] -top-[299.32%] pointer-events-none ${
+          className={`absolute max-w-none w-[189.63%] h-[1248.78%] -left-[67.50%] -top-[537.20%] pointer-events-none ${
             variant === 'reverse' ? 'brightness-0 invert opacity-90' : ''
           }`}
         />
@@ -82,7 +82,9 @@ export function BazaVeroLogo({
 
   // Exact aspect ratio (1560 x 617) framed around the opaque artwork inside the 2048x2048 PNG
   const sizeClasses =
-    size === 'lg'
+    size === 'xl'
+      ? 'h-[76px] w-[192px] sm:h-[92px] sm:w-[233px]'
+      : size === 'lg'
       ? 'h-16 w-[162px]'
       : size === 'sm'
       ? 'h-10 w-[101px]'

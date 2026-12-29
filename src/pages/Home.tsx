@@ -2,7 +2,6 @@ import React from 'react';
 import { InteractiveWardrobe } from '../components/InteractiveWardrobe';
 import { WardrobeTransitionCta } from '../components/WardrobeTransitionCta';
 import { Hero } from '../components/Hero';
-import { ShopByCollection } from '../components/ShopByCollection';
 import { FeaturedCollection } from '../components/FeaturedCollection';
 import { PairSection } from '../components/PairSection';
 import {
@@ -29,9 +28,6 @@ export function Home({ onNavigate }: HomeProps) {
 
       {/* PAGE 2: CINEMATIC HERO */}
       <Hero onNavigate={onNavigate} />
-
-      {/* PAGE 4: SHOP BY COLLECTION */}
-      <ShopByCollection onNavigate={onNavigate} />
 
       {/* PAGE 5: FEATURED PRODUCTS */}
       <FeaturedCollection onNavigate={onNavigate} />

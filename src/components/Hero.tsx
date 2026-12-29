@@ -84,7 +84,7 @@ export function Hero({ onNavigate }: HeroProps) {
     <section
       ref={sectionRef}
       aria-label="BAZA VERO Luxury Menswear Campaign Hero"
-      className="relative w-full min-h-[100svh] lg:h-screen lg:min-h-[680px] lg:max-h-[1080px] bg-[#F4F2EE] text-[#173D32] overflow-hidden border-b border-[#D7D4CB]"
+      className="relative w-full min-h-[100svh] lg:h-screen lg:min-h-[680px] lg:max-h-[1080px] bg-[#EAE6DD] text-[#173D32] overflow-hidden border-b border-[#D7D4CB]"
     >
       {/* Subtle architectural warm bone wash matching the original studio ground */}
       <div
@@ -92,9 +92,30 @@ export function Hero({ onNavigate }: HeroProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(90% 85% at 72% 46%, #F3F3EE 0%, #F4F2EE 58%, #EAE6DD 100%)',
+            'radial-gradient(82% 80% at 72% 46%, #F4F2EE 0%, #EAE6DD 68%, #EAE6DD 100%)',
         }}
       />
+
+      {/* Subtle organic Forest ambient glow around the green hero photograph */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="absolute -right-24 lg:right-[-4%] top-[12%] w-[420px] sm:w-[560px] lg:w-[700px] h-[420px] sm:h-[560px] lg:h-[700px] rounded-[58%_42%_48%_52%/50%_58%_42%_50%] blur-[90px] sm:blur-[110px] opacity-[0.22]"
+          style={{
+            background:
+              'radial-gradient(circle at 46% 44%, #173D32 0%, #567065 38%, #809288 62%, transparent 78%)',
+          }}
+        />
+        <div
+          className="absolute right-[10%] lg:right-[14%] bottom-[-8%] w-[320px] sm:w-[440px] lg:w-[540px] h-[280px] sm:h-[380px] lg:h-[460px] rounded-[46%_54%_56%_44%/54%_46%_54%_46%] blur-[85px] sm:blur-[105px] opacity-[0.14]"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 50%, #0A1B16 0%, #173D32 45%, #EAE6DD 88%, transparent 100%)',
+          }}
+        />
+      </div>
 
       {/* Full-width Hero Layout: Typography Left, Full Original Model Portrait Right */}
       <div className="relative z-10 w-full h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col lg:grid lg:grid-cols-12 items-center gap-8 lg:gap-10 pt-16 sm:pt-20 lg:pt-0">

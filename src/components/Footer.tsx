@@ -20,7 +20,7 @@ export function Footer({ onNavigate }: FooterProps) {
               onClick={() => onNavigate({ page: 'home' })}
               aria-label="BAZA VERO Home"
             >
-              <BazaVeroLogo variant="reverse" size="md" showEstd={true} />
+              <BazaVeroLogo variant="reverse" size="xl" showEstd={true} />
             </button>
             <p className="text-sm text-[#D7D4CB] leading-relaxed max-w-xs">
               Modern Indian men’s formalwear. Loose-fit formal shirts and high-rise pleated trousers.

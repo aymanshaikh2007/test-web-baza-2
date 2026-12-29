@@ -161,7 +161,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby={`${baseId}-faq-heading`}
-      className="w-full bg-[#EAE6DD] text-[#173D32] py-20 sm:py-28 md:py-36 border-b border-[#D7D4CB]"
+      className="w-full bg-[#FEFEFE] text-[#173D32] py-20 sm:py-28 md:py-36 border-b border-[#D7D4CB]"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         {/* Editorial Introduction Header */}
@@ -259,7 +259,7 @@ export function FaqSection() {
                           className="group w-full py-5 sm:py-6 min-h-[60px] flex items-center justify-between gap-6 text-left cursor-pointer transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#A5634B]"
                         >
                           <span className="flex items-baseline gap-4 sm:gap-5 min-w-0">
-                            <span className="text-[11px] font-display tracking-[0.2em] text-[#809288] tabular-nums shrink-0">
+                            <span className="text-[11px] font-display tracking-[0.2em] text-[#567065] tabular-nums shrink-0">
                               {item.number}
                             </span>
                             <span
